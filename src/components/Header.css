@@ -40,8 +40,8 @@
 .drawer__cta { display: grid; gap: .8rem; margin-top: auto; }
 .drawer__cta .btn { justify-content: center; }
 
-@media (max-width: 1020px) { .site-header__phone { display: none; } }
-@media (max-width: 880px) {
+@media (max-width: 1140px) { .site-header__phone { display: none; } }
+@media (max-width: 1040px) {
   .nav, .site-header__cta { display: none; }
   .burger { display: block; }
 }
@@ -64,3 +64,14 @@
 
 @media (max-width: 880px) { .site-header__row { gap: .7rem; } }
 @media (max-width: 480px) { .lang-switch__globe { display: none; } .lang-switch { padding-inline: .8rem; } }
+/* six links + phone + apply + language must fit on one line, so the phone is a
+   round button (the number stays in the link for screen readers) */
+.site-header__row { gap: 1.1rem; }
+.site-header__phone, .site-header__cta .btn, .nav__link, .brand__sub { white-space: nowrap; }
+.site-header__num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site-header__phone { width: 42px; height: 42px; justify-content: center; border-radius: 50%; border: 1.5px solid var(--rule); }
+.site-header__phone:hover { border-color: var(--ink); }
+.site-header__phone svg, .brand__crest { flex: none; }
+.nav__link { padding-inline: .65rem; }
+/* the crest already links home, so the "Home" text link steps aside when space is tight */
+@media (max-width: 1240px) { .nav li:first-child { display: none; } }

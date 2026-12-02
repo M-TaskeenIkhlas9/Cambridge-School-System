@@ -10,8 +10,15 @@ export const SCHOOL = {
   phoneDisplay: '0307 4511321',
   phoneHref: 'tel:+923074511321',
   whatsapp: '923074511321',
-  address: { en: 'Muridke, District Sheikhupura, Punjab', ur: 'مریدکے، ضلع شیخوپورہ، پنجاب' } as Bi,
-  mapQuery: 'Cambridge School System Muridke',
+  address: {
+    en: 'Canal Park, Mohalla Faiz-e-Madina, near Tanki Wala Bazar, Muridke',
+    ur: 'کینال پارک، محلہ فیضِ مدینہ، نزد ٹنکی والا بازار، مریدکے',
+  } as Bi,
+  district: { en: 'District Sheikhupura, Punjab', ur: 'ضلع شیخوپورہ، پنجاب' } as Bi,
+  // Google plus code for the campus pin
+  mapQuery: 'R722+J8P Muridke',
+  regNo: '2994',
+  facebook: 'https://www.facebook.com/p/The-Cambridge-School-System-Muridke-Regd2994-100066801181654/',
   schoolHours: { en: 'Mon – Sat · 8:00 am – 1:30 pm', ur: 'پیر تا ہفتہ · صبح 8:00 سے دوپہر 1:30 تک' } as Bi,
   officeHours: { en: 'Mon – Sat · 8:00 am – 2:00 pm', ur: 'پیر تا ہفتہ · صبح 8:00 سے دوپہر 2:00 تک' } as Bi,
 };
@@ -120,7 +127,7 @@ export const STAGES: Stage[] = [
 export type IconName =
   | 'flask' | 'laptop' | 'book' | 'board' | 'bat' | 'swing'
   | 'mosque' | 'cross' | 'palette' | 'bus' | 'shield' | 'heart' | 'chat' | 'star'
-  | 'phone' | 'whatsapp' | 'pin' | 'clock' | 'arrow' | 'check';
+  | 'phone' | 'whatsapp' | 'pin' | 'clock' | 'arrow' | 'check' | 'facebook';
 
 export type FacilityCategory = 'learning' | 'play' | 'care';
 
@@ -253,4 +260,77 @@ export const NOTICES: Notice[] = [
     date: { en: 'March', ur: 'مارچ' },
     title: { en: 'Annual result day', ur: 'سالانہ رزلٹ ڈے' },
     body: { en: 'Result cards, prizes and a word with every class teacher.', ur: 'رزلٹ کارڈ، انعامات اور ہر کلاس ٹیچر سے ملاقات۔' } },
+];
+
+/* ---------- The school year (Punjab calendar, April to March) ---------- */
+export type Month = { key: string; name: Bi; items: Bi[]; holiday?: boolean };
+// Month-level plan. Exact dates (Eid, vacations) follow the Punjab government
+// announcements and are posted on the notice board.
+export const SCHOOL_YEAR: Month[] = [
+  { key: 'apr', name: { en: 'April', ur: 'اپریل' }, items: [
+    { en: 'New session begins', ur: 'نیا سیشن شروع' },
+    { en: 'Books and diaries issued', ur: 'کتابیں اور ڈائریاں تقسیم' }] },
+  { key: 'may', name: { en: 'May', ur: 'مئی' }, items: [
+    { en: 'First monthly tests', ur: 'پہلے ماہانہ ٹیسٹ' },
+    { en: 'Report to parents', ur: 'والدین کو رپورٹ' }] },
+  { key: 'jun', name: { en: 'June', ur: 'جون' }, holiday: true, items: [
+    { en: 'Summer vacation begins', ur: 'گرمیوں کی چھٹیاں شروع' },
+    { en: 'Holiday homework', ur: 'چھٹیوں کا کام' }] },
+  { key: 'jul', name: { en: 'July', ur: 'جولائی' }, holiday: true, items: [
+    { en: 'Summer vacation', ur: 'گرمیوں کی چھٹیاں' },
+    { en: 'Summer camp (optional)', ur: 'سمر کیمپ (اختیاری)' }] },
+  { key: 'aug', name: { en: 'August', ur: 'اگست' }, items: [
+    { en: 'School reopens', ur: 'اسکول دوبارہ کھلتا ہے' },
+    { en: '14 Aug · Independence Day show', ur: '14 اگست · یومِ آزادی کا پروگرام' }] },
+  { key: 'sep', name: { en: 'September', ur: 'ستمبر' }, items: [
+    { en: 'First term exams', ur: 'پہلی ٹرم کے امتحان' },
+    { en: '6 Sep · Defence Day', ur: '6 ستمبر · یومِ دفاع' }] },
+  { key: 'oct', name: { en: 'October', ur: 'اکتوبر' }, items: [
+    { en: 'Parent–teacher meeting', ur: 'والدین اور اساتذہ کی ملاقات' },
+    { en: 'Science exhibition', ur: 'سائنس نمائش' }] },
+  { key: 'nov', name: { en: 'November', ur: 'نومبر' }, items: [
+    { en: '9 Nov · Iqbal Day', ur: '9 نومبر · یومِ اقبال' },
+    { en: 'Speech and naat competitions', ur: 'تقریر اور نعت کے مقابلے' }] },
+  { key: 'dec', name: { en: 'December', ur: 'دسمبر' }, items: [
+    { en: 'Second term exams', ur: 'دوسری ٹرم کے امتحان' },
+    { en: '25 Dec · Quaid Day', ur: '25 دسمبر · یومِ قائد' },
+    { en: 'Winter vacation begins', ur: 'سردیوں کی چھٹیاں شروع' }] },
+  { key: 'jan', name: { en: 'January', ur: 'جنوری' }, items: [
+    { en: 'School reopens', ur: 'اسکول دوبارہ کھلتا ہے' },
+    { en: 'Matric send-up exams', ur: 'میٹرک کے سینڈ اپ امتحان' }] },
+  { key: 'feb', name: { en: 'February', ur: 'فروری' }, items: [
+    { en: 'Annual sports day', ur: 'سالانہ اسپورٹس ڈے' },
+    { en: '5 Feb · Kashmir Day', ur: '5 فروری · یومِ کشمیر' }] },
+  { key: 'mar', name: { en: 'March', ur: 'مارچ' }, items: [
+    { en: 'Annual exams', ur: 'سالانہ امتحان' },
+    { en: '23 Mar · Pakistan Day', ur: '23 مارچ · یومِ پاکستان' },
+    { en: 'Result day', ur: 'رزلٹ ڈے' }] },
+];
+
+/* ---------- Questions parents ask ---------- */
+export const FAQS: { q: Bi; a: Bi }[] = [
+  { q: { en: 'What are the fees?', ur: 'فیس کتنی ہے؟' },
+    a: { en: 'Fees depend on the class. Call or WhatsApp the office and we will send the current fee schedule for your child’s class, including admission and annual charges. Monthly fee is due by the 10th.',
+         ur: 'فیس کلاس کے حساب سے ہے۔ آفس کو فون یا واٹس ایپ کریں، ہم آپ کے بچے کی کلاس کا موجودہ فیس شیڈول بھیج دیں گے، جس میں داخلہ اور سالانہ چارجز بھی شامل ہیں۔ ماہانہ فیس 10 تاریخ تک جمع ہوتی ہے۔' } },
+  { q: { en: 'Which board do Matric students appear in?', ur: 'میٹرک کے طلبہ کس بورڈ سے امتحان دیتے ہیں؟' },
+    a: { en: 'Muridke is in District Sheikhupura, so Class 9 and 10 students sit the Matric exams of BISE Lahore, in the Science or Computer group.',
+         ur: 'مریدکے ضلع شیخوپورہ میں ہے، اس لیے نہم اور دہم کے طلبہ بی آئی ایس ای لاہور کے میٹرک امتحان سائنس یا کمپیوٹر گروپ میں دیتے ہیں۔' } },
+  { q: { en: 'Is it English medium?', ur: 'کیا یہ انگلش میڈیم اسکول ہے؟' },
+    a: { en: 'Yes. Subjects are taught in English, while Urdu, Islamiat and Nazra Quran are taught in Urdu and Arabic.',
+         ur: 'جی ہاں۔ مضامین انگریزی میں پڑھائے جاتے ہیں، جبکہ اردو، اسلامیات اور ناظرہ قرآن اردو اور عربی میں۔' } },
+  { q: { en: 'From what age can my child join?', ur: 'بچہ کس عمر سے داخلہ لے سکتا ہے؟' },
+    a: { en: 'Playgroup starts at about 3 years, Nursery at 4 and Prep at 5. Class 1 usually starts at 6. Older children join after a short assessment.',
+         ur: 'پلے گروپ تقریباً 3 سال، نرسری 4 اور پریپ 5 سال کی عمر میں۔ کلاس 1 عموماً 6 سال میں۔ بڑے بچے مختصر جائزے کے بعد داخل ہوتے ہیں۔' } },
+  { q: { en: 'Can my child join in the middle of the year?', ur: 'کیا سال کے درمیان داخلہ ہو سکتا ہے؟' },
+    a: { en: 'Yes, if there is a seat in the class. We assess your child and the class teacher helps them catch up.',
+         ur: 'جی ہاں، اگر کلاس میں سیٹ موجود ہو۔ ہم بچے کا جائزہ لیتے ہیں اور کلاس ٹیچر اسے باقی کلاس کے برابر لانے میں مدد کرتا ہے۔' } },
+  { q: { en: 'Is there pick and drop?', ur: 'کیا پک اینڈ ڈراپ کی سہولت ہے؟' },
+    a: { en: 'Yes, school transport runs on set routes around Muridke with registered drivers. Ask the office whether your area is covered and the monthly charge.',
+         ur: 'جی ہاں، مریدکے میں مقررہ روٹس پر رجسٹرڈ ڈرائیوروں کے ساتھ اسکول ٹرانسپورٹ چلتی ہے۔ آفس سے پوچھ لیں کہ آپ کا علاقہ شامل ہے یا نہیں اور ماہانہ خرچ کتنا ہے۔' } },
+  { q: { en: 'When does the session start?', ur: 'سیشن کب شروع ہوتا ہے؟' },
+    a: { en: 'In April, like other schools in Punjab. Admissions for the next session open from December.',
+         ur: 'پنجاب کے دوسرے اسکولوں کی طرح اپریل میں۔ اگلے سیشن کے داخلے دسمبر سے شروع ہو جاتے ہیں۔' } },
+  { q: { en: 'Is the school registered?', ur: 'کیا اسکول رجسٹرڈ ہے؟' },
+    a: { en: 'Yes. The Cambridge School System Muridke is a registered school, Regd. No. 2994.',
+         ur: 'جی ہاں۔ دی کیمبرج اسکول سسٹم مریدکے ایک رجسٹرڈ اسکول ہے، رجسٹریشن نمبر 2994۔' } },
 ];

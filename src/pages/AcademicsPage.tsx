@@ -2,6 +2,7 @@ import React from 'react';
 import PageHead from '../components/PageHead';
 import Stages from '../components/Stages';
 import LiveTimetable from '../components/LiveTimetable';
+import YearCalendar from '../components/YearCalendar';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import type { IconName } from '../data/school';
@@ -74,6 +75,8 @@ const AcademicsPage: React.FC = () => {
           </ul>
         </div>
       </section>
+
+      <YearCalendar />
 
       <section className="section beyond" aria-labelledby="beyond-title">
         <div className="wrap">
