@@ -6,6 +6,7 @@ import WhatsAppFab from './components/WhatsAppFab';
 import ScrollToTop from './ScrollToTop';
 import PageTurn from './components/PageTurn';
 import RouteMeta from './components/RouteMeta';
+import { LangProvider } from './i18n/lang';
 
 import HomePage from './pages/HomePage';
 import AcademicsPage from './pages/AcademicsPage';
@@ -16,6 +17,7 @@ import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
+    <LangProvider>
     <Router>
       <ScrollToTop>
         <RouteMeta />
@@ -34,6 +36,7 @@ function App() {
         <WhatsAppFab />
       </ScrollToTop>
     </Router>
+    </LangProvider>
   );
 }
 

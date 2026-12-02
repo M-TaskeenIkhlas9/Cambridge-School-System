@@ -3,11 +3,18 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import LiveTimetable from './LiveTimetable';
 import Doodle from './Doodle';
-import { SCHOOL } from '../data/school';
+import { useLang } from '../i18n/lang';
 import './Hero.css';
 
+const TITLE = {
+  en: ['A school where', 'your child is', 'known by name.'],
+  ur: ['ایک ایسا اسکول', 'جہاں آپ کا بچہ', 'نام سے پہچانا جائے۔'],
+};
+
 const Hero: React.FC = () => {
+  const { t } = useLang();
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [l1, l2, l3] = t(TITLE);
   return (
   <section className="hero paper margin-line" aria-labelledby="hero-title">
     {/* paper plane drifting across the page, along a dotted trail */}
@@ -27,21 +34,21 @@ const Hero: React.FC = () => {
       )}
     </svg>
 
-    <Doodle name="star" color="gold" className="doodle--hide-sm" style={{ top: '14%', left: '48%', width: 46 }} />
-    <Doodle name="aplus" color="red" className="doodle--hide-sm" style={{ bottom: '9%', left: '40%', width: 52 }} />
+    <Doodle name="star" color="gold" className="doodle--hide-sm" style={{ top: '14%', insetInlineStart: '48%', width: 46 }} />
+    <Doodle name="aplus" color="red" className="doodle--hide-sm" style={{ bottom: '9%', insetInlineStart: '40%', width: 52 }} />
 
     <div className="wrap hero__grid">
       <div className="hero__copy">
         <p className="hero__eyebrow eyebrow">
-          Admissions open · Session 2027–28
+          {t({ en: 'Admissions open · Session 2027–28', ur: 'داخلے جاری ہیں · سیشن 2027–28' })}
           <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 44 28m0 0-1-12m1 12-11-4" /></svg>
         </p>
 
         <h1 id="hero-title" className="hero__title">
-          <span className="hero__line">A school where</span>
-          <span className="hero__line">your child is</span>
+          <span className="hero__line">{l1}</span>
+          <span className="hero__line">{l2}</span>
           <span className="hero__line hero__known">
-            known by name.
+            {l3}
             <svg className="hero__underline" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
               <path d="M4 16C70 6 170 4 316 12" />
               <path d="M30 21c80-6 160-7 260-3" />
@@ -50,22 +57,24 @@ const Hero: React.FC = () => {
         </h1>
 
         <p className="hero__lead">
-          Playgroup to Matric in {SCHOOL.town}. Strong English, maths and science, Islamic values every day, and
-          teachers who notice when your child needs a little extra help.
+          {t({
+            en: 'Playgroup to Matric in Muridke. Strong English, maths and science, Islamic values every day, and teachers who notice when your child needs a little extra help.',
+            ur: 'مریدکے میں پلے گروپ سے میٹرک تک۔ مضبوط انگریزی، ریاضی اور سائنس، ہر روز اسلامی اقدار، اور ایسے اساتذہ جو فوراً محسوس کر لیتے ہیں کہ کب آپ کے بچے کو تھوڑی سی اضافی مدد چاہیے۔',
+          })}
         </p>
 
         <div className="hero__actions">
-          <Link to="/admissions" className="btn btn-gold">Apply for admission <Icon name="arrow" /></Link>
-          <Link to="/contact" className="btn btn-ghost">Book a campus visit</Link>
+          <Link to="/admissions" className="btn btn-gold">{t({ en: 'Apply for admission', ur: 'داخلے کی درخواست دیں' })} <Icon name="arrow" /></Link>
+          <Link to="/contact" className="btn btn-ghost">{t({ en: 'Book a campus visit', ur: 'اسکول دیکھنے آئیں' })}</Link>
         </div>
 
         <p className="hero__urdu" lang="ur" dir="rtl">علم روشنی ہے</p>
-        <p className="hero__urdu-en hand">“Knowledge is light”</p>
+        <p className="hero__urdu-en hand" lang="en" dir="ltr">“Knowledge is light”</p>
       </div>
 
       <div className="hero__side">
         <div className="hero__stamp" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
+          <svg viewBox="0 0 120 120" direction="ltr">
             <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
             <circle cx="60" cy="60" r="56" />
             <text><textPath href="#ring">PLAYGROUP · PRIMARY · MIDDLE · MATRIC · </textPath></text>

@@ -1,7 +1,7 @@
 .page-sheet { position: fixed; inset: 0; z-index: 45; pointer-events: none; perspective: 2200px; animation: sheet-life .7s linear forwards; }
 .page-sheet__paper { position: absolute; inset: 0; transform-origin: left center; box-shadow: 0 0 0 1px var(--rule);
   animation: sheet-turn .7s cubic-bezier(.45, 0, .25, 1) forwards; }
-.page-sheet__paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(1rem, 6vw, 5.5rem); width: 2px; background: var(--margin); opacity: .55; }
+.page-sheet__paper::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: clamp(1rem, 6vw, 5.5rem); width: 2px; background: var(--margin); opacity: .55; }
 /* the shading that makes the sheet read as a curling page */
 .page-sheet__paper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 37, 74, 0) 40%, rgba(20, 37, 74, .22)); opacity: 0; animation: sheet-shade .7s ease forwards; }
 @keyframes sheet-turn {

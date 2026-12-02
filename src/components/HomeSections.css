@@ -6,7 +6,7 @@
 .promise__icon svg { width: 28px; height: 28px; }
 .promise h3 { font-size: 1.4rem; }
 .promise p { color: var(--ink-soft); }
-.promise__tick { position: absolute; top: 1.2rem; right: 1.2rem; width: 40px; height: 34px; fill: none; stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; transition: stroke-dashoffset .7s var(--ease); transition-delay: calc(var(--d) + 500ms); }
+.promise__tick { position: absolute; top: 1.2rem; inset-inline-end: 1.2rem; width: 40px; height: 34px; fill: none; stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; transition: stroke-dashoffset .7s var(--ease); transition-delay: calc(var(--d) + 500ms); }
 .promise.is-in .promise__tick { stroke-dashoffset: 0; }
 .mark-wrap { display: inline; opacity: 1; transform: none; }
 @media (max-width: 1000px) { .promises__grid { grid-template-columns: repeat(2, 1fr); } }
@@ -40,8 +40,8 @@
 
 /* ---------- principal letter ---------- */
 .letter-sec { background: var(--white); }
-.letter { position: relative; max-width: 820px; margin-inline: auto; padding: 3rem clamp(1.5rem, 5vw, 3.5rem) 2.75rem clamp(3rem, 10vw, 7.5rem); transform: rotate(-.6deg); }
-.letter.margin-line::before { left: clamp(1.8rem, 6vw, 5rem); }
+.letter { position: relative; max-width: 820px; margin-inline: auto; padding-block: 3rem 2.75rem; padding-inline: clamp(3rem, 10vw, 7.5rem) clamp(1.5rem, 5vw, 3.5rem); transform: rotate(-.6deg); }
+.letter.margin-line::before { inset-inline-start: clamp(1.8rem, 6vw, 5rem); }
 .letter__title { font-size: var(--step-3); margin: .6rem 0 1rem; }
 .letter__body { display: grid; gap: var(--line); font-size: 1.12rem; line-height: var(--line); }
 .letter__sign { margin-top: 1.5rem; font-size: 2rem; color: var(--ink); line-height: 1; }
@@ -64,7 +64,7 @@
 @media (max-width: 860px) {
   .journey__steps { grid-template-columns: 1fr; gap: 2rem; max-width: 420px; margin-inline: auto; }
   .journey__path { display: none; }
-  .step { grid-template-columns: 62px 1fr; justify-items: start; text-align: left; column-gap: 1.1rem; }
+  .step { grid-template-columns: 62px 1fr; justify-items: start; text-align: start; column-gap: 1.1rem; }
   .step__num { grid-row: span 2; }
   .step h3 { margin: 0; align-self: end; }
 }
@@ -80,5 +80,5 @@
 .visit__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .visit__map { position: relative; padding: .7rem; transform: rotate(1.2deg); }
 .visit__map iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 12px; filter: saturate(.85); }
-.visit__pin { position: absolute; top: -1.3rem; left: 1.5rem; background: var(--margin); color: var(--white); padding: .2rem .9rem; border-radius: 8px; font-size: 1.2rem; transform: rotate(-4deg); font-weight: 700; }
+.visit__pin { position: absolute; top: -1.3rem; inset-inline-start: 1.5rem; background: var(--margin); color: var(--white); padding: .2rem .9rem; border-radius: 8px; font-size: 1.2rem; transform: rotate(-4deg); font-weight: 700; }
 @media (max-width: 860px) { .visit__grid { grid-template-columns: 1fr; } }
