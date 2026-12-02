@@ -55,8 +55,8 @@ p { margin: 0; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { width: min(var(--wrap), 100% - 2.5rem); margin-inline: auto; }
-.skip-link { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--gold); color: var(--ink); padding: .6rem 1rem; font-weight: 700; }
-.skip-link:focus { left: 1rem; top: 1rem; }
+.skip-link { position: absolute; inset-inline-start: -999px; top: 0; z-index: 100; background: var(--gold); color: var(--ink); padding: .6rem 1rem; font-weight: 700; }
+.skip-link:focus { inset-inline-start: 1rem; top: 1rem; }
 
 /* ---------- notebook paper ---------- */
 .paper {
@@ -66,7 +66,7 @@ p { margin: 0; }
 }
 .margin-line { position: relative; }
 .margin-line::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: clamp(1rem, 6vw, 5.5rem);
+  content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: clamp(1rem, 6vw, 5.5rem);
   width: 2px; background: var(--margin); opacity: .55; pointer-events: none;
 }
 
@@ -120,7 +120,7 @@ p { margin: 0; }
 
 /* ---------- page header (inner pages) ---------- */
 .page-head { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); overflow: hidden; border-bottom: 1.5px solid var(--rule); }
-.page-head .wrap { position: relative; display: grid; gap: 1rem; padding-left: clamp(0rem, 4vw, 3rem); }
+.page-head .wrap { position: relative; display: grid; gap: 1rem; padding-inline-start: clamp(0rem, 4vw, 3rem); }
 .page-head h1 { font-size: var(--step-4); max-width: 16ch; }
 .page-head .lead { max-width: 52ch; }
 
@@ -153,3 +153,60 @@ p { margin: 0; }
 .page-head::before { animation: ph-drop .9s var(--ease) both; transform-origin: top; }
 @keyframes ph-rise { from { opacity: 0; transform: translateY(20px); } }
 @keyframes ph-drop { from { transform: scaleY(0); } }
+
+/* ============================================================
+   Urdu (اردو): Nastaliq type, right-to-left page
+   Logical properties (inset-inline-*, padding-inline-*) flip most of the
+   layout on their own; the rules below handle type and the few pieces
+   that need an explicit mirror.
+   ============================================================ */
+html[lang="ur"] {
+  --f-urdu: 'Noto Nastaliq Urdu', 'Figtree', serif;
+  --f-display: var(--f-urdu);
+  --f-body: var(--f-urdu);
+  --f-hand: var(--f-urdu);
+}
+html[lang="ur"] body { font-size: calc(var(--step-0) * 1.05); line-height: 2.1; }
+/* Nastaliq letters join up, so letter-spacing or capitals would break the words apart */
+html[lang="ur"] body * { letter-spacing: normal !important; text-transform: none !important; }
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] h4 { font-weight: 700; line-height: 1.9; }
+html[lang="ur"] .section-title { font-size: calc(var(--step-3) * .8); }
+html[lang="ur"] .page-head h1 { font-size: calc(var(--step-4) * .7); max-width: 22ch; }
+html[lang="ur"] .lead { line-height: 2.05; max-width: 44ch; }
+html[lang="ur"] .eyebrow { line-height: 2; font-weight: 600; }
+html[lang="ur"] .btn { line-height: 1.6; padding-block: .6rem .85rem; }
+html[lang="ur"] .field label { line-height: 2; }
+/* English pieces that stay English inside the Urdu page */
+html[lang="ur"] .hero__urdu-en { font-family: 'Kalam', cursive; }
+
+/* mirror the direction-sensitive bits */
+[dir="rtl"] svg.arrow { transform: scaleX(-1); }
+[dir="rtl"] .btn:hover svg.arrow, [dir="rtl"] .stages__more:hover svg { transform: scaleX(-1) translateX(4px); }
+[dir="rtl"] .mark { background-position: right; }
+[dir="rtl"] .hero__flight, [dir="rtl"] .hero__eyebrow svg { transform: scaleX(-1); }
+[dir="rtl"] .campus__controls button:first-child svg { transform: none; }
+[dir="rtl"] .drawer__panel { transform: translateX(-100%); box-shadow: 20px 0 50px rgba(20, 37, 74, .2); }
+[dir="rtl"] .drawer__panel li { transform: translateX(-20px); }
+[dir="rtl"] .footer__urdu { text-align: right; }
+[dir="rtl"] .note--reminder::after { right: auto; left: 0; background: linear-gradient(225deg, #e7bcb6 50%, #c99a5b 50%); }
+
+/* the page turns from the right-hand edge, like an Urdu notebook */
+[dir="rtl"] .page-sheet__paper { transform-origin: right center; animation-name: sheet-turn-rtl; }
+[dir="rtl"] .page-sheet__paper::after { background: linear-gradient(270deg, rgba(20, 37, 74, 0) 40%, rgba(20, 37, 74, .22)); }
+[dir="rtl"] .page-settle { animation-name: page-settle-rtl; }
+@keyframes sheet-turn-rtl { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(100deg); } }
+@keyframes page-settle-rtl { from { opacity: .35; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+/* the circular stamp stays in English */
+html[lang="ur"] .hero__stamp text { font-family: 'Figtree', system-ui, sans-serif; letter-spacing: 1.6px !important; }
+[dir="rtl"] .tt { background: linear-gradient(270deg, transparent 3.1rem, rgba(217, 73, 59, .45) 3.1rem, rgba(217, 73, 59, .45) calc(3.1rem + 1.5px), transparent calc(3.1rem + 1.5px)), var(--white); }
+html[lang="ur"] .hero__title { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 4.4rem); line-height: 1.75; }
+/* Nastaliq needs taller lines than the tight English settings on cards, notes and labels */
+html[lang="ur"] body :is(p, li, small, label) { line-height: 1.95; }
+html[lang="ur"] .pencil__label { gap: .15rem; }
+/* phone numbers and other left-to-right bits read best in the English face */
+html[lang="ur"] :where([dir="ltr"]) { font-family: 'Figtree', system-ui, sans-serif; }
+html[lang="ur"] .drawer__panel li a { font-size: 1.6rem; height: calc(var(--line) * 2); line-height: 2; }
+/* the English logo lockup keeps its own faces inside the Urdu page */
+html[lang="ur"] .brand__name, html[lang="ur"] .footer__name { font-family: 'Young Serif', Georgia, serif; font-weight: 400; }
+html[lang="ur"] .brand__sub, html[lang="ur"] .footer__sub { font-family: 'Figtree', system-ui, sans-serif; letter-spacing: .08em !important; text-transform: uppercase !important; }
+html[lang="ur"] .footer__logo p { line-height: 1.2; }

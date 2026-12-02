@@ -2,11 +2,11 @@
 .hero::before { animation: margin-drop 1s var(--ease) both; transform-origin: top; }
 @keyframes margin-drop { from { transform: scaleY(0); } }
 
-.hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-left: clamp(0rem, 4vw, 3rem); }
+.hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-inline-start: clamp(0rem, 4vw, 3rem); }
 .hero__copy { display: grid; gap: 1.5rem; justify-items: start; }
 
 .hero__eyebrow { position: relative; animation: rise .7s var(--ease) .2s both; }
-.hero__eyebrow svg { position: absolute; right: -58px; top: 8px; width: 52px; height: 36px; fill: none; stroke: var(--margin); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; animation: draw .8s var(--ease) 1s forwards; }
+.hero__eyebrow svg { position: absolute; inset-inline-end: -58px; top: 8px; width: 52px; height: 36px; fill: none; stroke: var(--margin); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; animation: draw .8s var(--ease) 1s forwards; }
 
 .hero__title { font-size: var(--step-4); line-height: 1.02; display: grid; }
 .hero__line { display: block; animation: rise .8s var(--ease) both; }
@@ -25,7 +25,7 @@
 .hero__side { position: relative; animation: drop-in 1s var(--ease) .5s both; }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-30px) rotate(-6deg); } }
 
-.hero__stamp { position: absolute; z-index: 3; top: -54px; right: -30px; width: 124px; height: 124px; display: grid; place-items: center; animation: stamp .55s cubic-bezier(.3, 1.6, .5, 1) 1.5s both; }
+.hero__stamp { position: absolute; z-index: 3; top: -54px; inset-inline-end: -30px; width: 124px; height: 124px; display: grid; place-items: center; animation: stamp .55s cubic-bezier(.3, 1.6, .5, 1) 1.5s both; }
 .hero__stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 22s linear infinite; }
 .hero__stamp circle { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
 .hero__stamp text { font-family: var(--f-body); font-weight: 800; font-size: 9.6px; letter-spacing: 1.6px; fill: var(--ink); }
@@ -41,9 +41,9 @@
 
 
 @media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; padding-left: clamp(1.2rem, 6vw, 3rem); }
+  .hero__grid { grid-template-columns: 1fr; padding-inline-start: clamp(1.2rem, 6vw, 3rem); }
   .hero__side { max-width: 440px; margin-top: 2rem; }
-  .hero__stamp { right: -10px; top: -60px; width: 104px; height: 104px; }
+  .hero__stamp { inset-inline-end: -10px; top: -60px; width: 104px; height: 104px; }
   .hero__eyebrow svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__stamp svg { animation: none; } }

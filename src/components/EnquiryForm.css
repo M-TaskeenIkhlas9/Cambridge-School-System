@@ -1,5 +1,5 @@
 .enq { position: relative; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.5rem; }
-.enq__tape { position: absolute; top: -13px; left: 2rem; width: 100px; height: 26px; background: rgba(226, 169, 40, .6); transform: rotate(-3deg); }
+.enq__tape { position: absolute; top: -13px; inset-inline-start: 2rem; width: 100px; height: 26px; background: rgba(226, 169, 40, .6); transform: rotate(-3deg); }
 .enq__foot { display: grid; gap: .6rem; justify-items: start; }
 .enq__hint { font-size: .88rem; color: var(--ink-soft); }
 .enq--done { text-align: center; justify-items: center; padding-block: 3rem; animation: done-pop .5s var(--ease); }

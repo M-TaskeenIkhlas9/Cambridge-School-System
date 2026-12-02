@@ -1,5 +1,5 @@
 .notices { background: var(--white); overflow: hidden; }
-.notices__doodle-a { top: 3.5rem; right: 8%; width: 70px; }
+.notices__doodle-a { top: 3.5rem; inset-inline-end: 8%; width: 70px; }
 
 .cork { position: relative; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 20px; border: 12px solid #8a5a2b;
   box-shadow: inset 0 0 0 2px rgba(0,0,0,.15), inset 0 8px 30px rgba(0,0,0,.25), 0 18px 40px -20px rgba(20,37,74,.5);

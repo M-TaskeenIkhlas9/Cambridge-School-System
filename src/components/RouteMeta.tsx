@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useLang } from '../i18n/lang';
 
 export const SITE_URL = 'https://cambridge-school-system.vercel.app';
 
@@ -29,6 +30,15 @@ export const PAGE_META: Record<string, Meta> = {
   },
 };
 
+// Browser-tab titles for visitors reading in Urdu.
+const UR_TITLES: Record<string, string> = {
+  '/': 'دی کیمبرج اسکول سسٹم مریدکے · پلے گروپ سے میٹرک تک',
+  '/academics': 'تعلیم · پلے گروپ سے میٹرک تک · کیمبرج اسکول مریدکے',
+  '/admissions': 'داخلے 2027–28 · کیمبرج اسکول سسٹم مریدکے',
+  '/facilities': 'اسکول اور سہولیات · کیمبرج اسکول سسٹم مریدکے',
+  '/contact': 'رابطہ اور راستہ · کیمبرج اسکول سسٹم مریدکے',
+};
+
 const NOT_FOUND: Meta = {
   title: 'Page not found · Cambridge School System Muridke',
   description: 'This page does not exist. Go back to the homepage of the Cambridge School System Muridke.',
@@ -52,6 +62,7 @@ const prop = (property: string) => () => {
 
 const RouteMeta: React.FC = () => {
   const { pathname } = useLocation();
+  const { lang } = useLang();
 
   useEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/';
@@ -59,7 +70,7 @@ const RouteMeta: React.FC = () => {
     const meta = known ?? NOT_FOUND;
     const url = SITE_URL + (path === '/' ? '/' : path);
 
-    document.title = meta.title;
+    document.title = lang === 'ur' ? (known ? UR_TITLES[path] : 'صفحہ نہیں ملا · کیمبرج اسکول سسٹم مریدکے') : meta.title;
     setMeta('meta[name="description"]', 'content', meta.description, named('description'));
     setMeta('meta[property="og:title"]', 'content', meta.title, prop('og:title'));
     setMeta('meta[property="og:description"]', 'content', meta.description, prop('og:description'));
@@ -72,7 +83,7 @@ const RouteMeta: React.FC = () => {
       document.head.querySelector('link[rel="canonical"]')?.remove();
       setMeta('meta[name="robots"]', 'content', 'noindex', named('robots'));
     }
-  }, [pathname]);
+  }, [pathname, lang]);
 
   return null;
 };

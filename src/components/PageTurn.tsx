@@ -1,14 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useLang } from '../i18n/lang';
 import './PageTurn.css';
 
 /**
- * Notebook page-turn between routes: a ruled sheet flips away from its left
- * edge, revealing the new page, which settles in underneath.
+ * Notebook page-turn between routes and when the language changes: a ruled
+ * sheet flips away from its binding edge (left in English, right in Urdu),
+ * revealing the new page, which settles in underneath.
  * Skipped on first load and for visitors who prefer reduced motion.
  */
 const PageTurn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
+  const { lang } = useLang();
   const first = useRef(true);
   const [turn, setTurn] = useState(0);
 
@@ -16,11 +19,11 @@ const PageTurn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     if (first.current) { first.current = false; return; }
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     setTurn((t) => t + 1);
-  }, [pathname]);
+  }, [pathname, lang]);
 
   return (
     <>
-      <div key={`page-${pathname}`} className={turn ? 'page-settle' : undefined}>
+      <div key={`page-${pathname}-${lang}`} className={turn ? 'page-settle' : undefined}>
         {children}
       </div>
       {turn > 0 && (
