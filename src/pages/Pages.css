@@ -79,9 +79,12 @@
 .way { transition: transform .3s var(--ease); }
 .way:hover { transform: translateY(-5px) rotate(-.5deg); }
 .way__icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); border: 2px solid var(--ink); margin-bottom: .5rem; }
-.way__icon--wa { background: #1f9d55; color: #fff; }
+.way__icon--wa { background: #167f45; color: #fff; }
 .way__icon svg { width: 26px; }
 .way__label { font-family: var(--f-display); font-size: 1.35rem; }
 .way__value { color: var(--ink-soft); font-weight: 600; }
 .contact-form-wrap { max-width: 760px; margin-inline: auto; }
 @media (max-width: 820px) { .ways { grid-template-columns: 1fr; } }
+
+/* 404 */
+.not-found__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; animation: ph-rise .8s var(--ease) .36s both; }

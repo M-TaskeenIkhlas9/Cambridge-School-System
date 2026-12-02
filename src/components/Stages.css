@@ -17,7 +17,7 @@
 .pencil__label small { font-size: .78rem; color: var(--ink-soft); font-weight: 600; }
 .pencil:hover .pencil__body { transform: translateY(-6px); }
 .pencil.is-active .pencil__body { transform: translateY(-14px); }
-.pencil.is-active .pencil__label strong { color: var(--margin); }
+.pencil.is-active .pencil__label strong { color: #b3362b; } /* darker margin red: readable on white */
 .pencil.is-active .pencil__label::after { content: ""; display: block; height: 3px; width: 60%; margin: .3rem auto 0; background: var(--gold); border-radius: 3px; }
 
 .stages__panel { padding: 2rem 2rem 1.75rem; display: grid; gap: .6rem; animation: panel-in .45s var(--ease); align-self: center; }

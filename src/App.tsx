@@ -5,17 +5,20 @@ import Footer from './components/Footer';
 import WhatsAppFab from './components/WhatsAppFab';
 import ScrollToTop from './ScrollToTop';
 import PageTurn from './components/PageTurn';
+import RouteMeta from './components/RouteMeta';
 
 import HomePage from './pages/HomePage';
 import AcademicsPage from './pages/AcademicsPage';
 import AdmissionsPage from './pages/AdmissionsPage';
 import FacilitiesPage from './pages/FacilitiesPage';
 import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
     <Router>
       <ScrollToTop>
+        <RouteMeta />
         <Header />
         <PageTurn>
         <Routes>
@@ -24,7 +27,7 @@ function App() {
           <Route path="/admissions" element={<AdmissionsPage />} />
           <Route path="/facilities" element={<FacilitiesPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </PageTurn>
         <Footer />

@@ -109,7 +109,7 @@ p { margin: 0; }
 .btn-gold { --bg: var(--gold); --fg: var(--ink); border-color: var(--ink); }
 .btn-ghost { --bg: transparent; --fg: var(--ink); border-color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
 .btn-ghost:hover { background: var(--white); }
-.btn-wa { --bg: #1f9d55; --fg: #fff; border-color: var(--ink); }
+.btn-wa { --bg: #167f45; --fg: #fff; border-color: var(--ink); }
 
 /* ---------- cards ---------- */
 .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border: 1.5px solid rgba(20, 37, 74, .08); }

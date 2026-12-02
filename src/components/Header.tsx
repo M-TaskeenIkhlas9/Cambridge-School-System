@@ -32,7 +32,7 @@ const Header: React.FC = () => {
     <header className="site-header">
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="wrap site-header__row">
-        <Link to="/" className="brand" aria-label="Cambridge School System Muridke, home">
+        <Link to="/" className="brand">
           <Crest className="brand__crest" />
           <span className="brand__text">
             <span className="brand__name">Cambridge</span>
