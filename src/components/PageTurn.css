@@ -1,0 +1,17 @@
+.page-sheet { position: fixed; inset: 0; z-index: 45; pointer-events: none; perspective: 2200px; animation: sheet-life .7s linear forwards; }
+.page-sheet__paper { position: absolute; inset: 0; transform-origin: left center; box-shadow: 0 0 0 1px var(--rule);
+  animation: sheet-turn .7s cubic-bezier(.45, 0, .25, 1) forwards; }
+.page-sheet__paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(1rem, 6vw, 5.5rem); width: 2px; background: var(--margin); opacity: .55; }
+/* the shading that makes the sheet read as a curling page */
+.page-sheet__paper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 37, 74, 0) 40%, rgba(20, 37, 74, .22)); opacity: 0; animation: sheet-shade .7s ease forwards; }
+@keyframes sheet-turn {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-100deg); }
+}
+@keyframes sheet-shade { 0% { opacity: 0; } 60% { opacity: 1; } 100% { opacity: .6; } }
+@keyframes sheet-life { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+
+.page-settle { animation: page-settle .7s var(--ease) .1s both; }
+@keyframes page-settle { from { opacity: .35; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .page-sheet { display: none; } .page-settle { animation: none; } }

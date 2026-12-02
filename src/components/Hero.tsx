@@ -1,66 +1,81 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import Icon from './Icon';
+import LiveTimetable from './LiveTimetable';
+import Doodle from './Doodle';
+import { SCHOOL } from '../data/school';
 import './Hero.css';
 
 const Hero: React.FC = () => {
-  const navigate = useNavigate();
-
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   return (
-    <section className="hero" id="home">
-      <div className="hero-background">
-        <img 
-          src="https://picsum.photos/seed/cambridge-school/1200/600.jpg" 
-          alt="Cambridge School Campus" 
-          className="hero-bg-img"
-        />
-      </div>
-      <div className="hero-particles">
-        {[...Array(20)].map((_, i) => (
-          <div key={i} className="particle" style={{ '--delay': `${i * 0.5}s` } as React.CSSProperties}></div>
-        ))}
-      </div>
-      <div className="hero-container">
-        <div className="hero-content">
-          <h1 className="hero-title">
-            WELCOME TO <br />
-            <span className="highlight">CAMBRIDGE SCHOOL</span>
-          </h1>
-          <p className="hero-subtitle">System Muridke</p>
-          <p className="hero-description">
-            Excellence in education since 1990. We provide a nurturing environment where students 
-            develop critical thinking, leadership skills, and a passion for lifelong learning.
-          </p>
-          <div className="hero-buttons">
-            <button
-              className="cta-button primary"
-              onClick={() => navigate('/admissions')}
-            >
-              Apply Now
-            </button>
-            <button
-              className="cta-button secondary"
-              onClick={() => navigate('/facilities')}
-            >
-              Virtual Tour
-            </button>
-          </div>
-          <div className="hero-stats">
-            <div className="stat-item">
-              <span className="stat-number">500</span>
-              <span className="stat-label">Active Students</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">25</span>
-              <span className="stat-label">Qualified Teachers</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">100%</span>
-              <span className="stat-label">Board Results</span>
-            </div>
-          </div>
+  <section className="hero paper margin-line" aria-labelledby="hero-title">
+    {/* paper plane drifting across the page, along a dotted trail */}
+    <svg className="hero__flight" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path id="flight" className="hero__trail" d="M-40 380 C 200 330, 300 150, 470 190 S 760 330, 930 170 S 1150 70, 1260 40" />
+      {!reduceMotion && (
+        <g className="hero__plane">
+          <g transform="translate(-22 -22)">
+            <path d="M4 22 44 6 32 42 22 28Z" fill="#fff" stroke="#14254a" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M22 28 44 6M22 28l-2 10 6-6" fill="none" stroke="#14254a" strokeWidth="2" strokeLinejoin="round" />
+          </g>
+          <animateMotion dur="7s" begin="0.4s" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.3 0 0.2 1">
+            <mpath href="#flight" />
+          </animateMotion>
+          <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.9;1" dur="7s" begin="0.4s" fill="freeze" />
+        </g>
+      )}
+    </svg>
+
+    <Doodle name="star" color="gold" className="doodle--hide-sm" style={{ top: '14%', left: '48%', width: 46 }} />
+    <Doodle name="aplus" color="red" className="doodle--hide-sm" style={{ bottom: '9%', left: '40%', width: 52 }} />
+
+    <div className="wrap hero__grid">
+      <div className="hero__copy">
+        <p className="hero__eyebrow eyebrow">
+          Admissions open · Session 2027–28
+          <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 44 28m0 0-1-12m1 12-11-4" /></svg>
+        </p>
+
+        <h1 id="hero-title" className="hero__title">
+          <span className="hero__line">A school where</span>
+          <span className="hero__line">your child is</span>
+          <span className="hero__line hero__known">
+            known by name.
+            <svg className="hero__underline" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 16C70 6 170 4 316 12" />
+              <path d="M30 21c80-6 160-7 260-3" />
+            </svg>
+          </span>
+        </h1>
+
+        <p className="hero__lead">
+          Playgroup to Matric in {SCHOOL.town}. Strong English, maths and science, Islamic values every day, and
+          teachers who notice when your child needs a little extra help.
+        </p>
+
+        <div className="hero__actions">
+          <Link to="/admissions" className="btn btn-gold">Apply for admission <Icon name="arrow" /></Link>
+          <Link to="/contact" className="btn btn-ghost">Book a campus visit</Link>
         </div>
+
+        <p className="hero__urdu" lang="ur" dir="rtl">علم روشنی ہے</p>
+        <p className="hero__urdu-en hand">“Knowledge is light”</p>
       </div>
-    </section>
+
+      <div className="hero__side">
+        <div className="hero__stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+            <circle cx="60" cy="60" r="56" />
+            <text><textPath href="#ring">PLAYGROUP · PRIMARY · MIDDLE · MATRIC · </textPath></text>
+          </svg>
+          <span className="hero__stamp-core">★</span>
+        </div>
+        <LiveTimetable />
+      </div>
+    </div>
+  </section>
   );
 };
 

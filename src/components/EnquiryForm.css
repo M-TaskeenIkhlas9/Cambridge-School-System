@@ -1,0 +1,10 @@
+.enq { position: relative; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.5rem; }
+.enq__tape { position: absolute; top: -13px; left: 2rem; width: 100px; height: 26px; background: rgba(226, 169, 40, .6); transform: rotate(-3deg); }
+.enq__foot { display: grid; gap: .6rem; justify-items: start; }
+.enq__hint { font-size: .88rem; color: var(--ink-soft); }
+.enq--done { text-align: center; justify-items: center; padding-block: 3rem; animation: done-pop .5s var(--ease); }
+.enq--done h3 { font-size: var(--step-2); max-width: 20ch; }
+.enq--done p { color: var(--ink-soft); max-width: 44ch; }
+.enq__tick { width: 80px; height: 66px; fill: none; stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; animation: draw .7s var(--ease) .2s forwards; }
+@keyframes done-pop { from { opacity: 0; transform: scale(.96); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
