@@ -49,3 +49,32 @@
 @media (prefers-reduced-motion: reduce) { .hero__stamp svg { animation: none; } }
 @keyframes trail-in { from { opacity: 0; } 15% { opacity: 1; } }
 @media (max-width: 700px) { .hero__flight { opacity: .6; } }
+
+/* ---------- "Try it": the headline writes your child's name ---------- */
+.hero__name {
+  font-family: var(--f-hand); font-weight: 700; color: #2b4c9b; /* fountain-pen blue */
+  display: inline-block; padding-inline-end: .08em;
+  animation: name-write .7s var(--ease) both;
+}
+@keyframes name-write { from { clip-path: inset(0 100% 0 0); transform: rotate(-2deg); } to { clip-path: inset(0 0 0 0); transform: rotate(-1.5deg); } }
+[dir="rtl"] .hero__name { animation-name: name-write-rtl; }
+@keyframes name-write-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+.hero__try { display: grid; gap: .1rem; width: min(100%, 22rem); animation: rise .8s var(--ease) .95s both; }
+.hero__try-label { font-size: 1.05rem; color: var(--ink-soft); }
+.hero__try input {
+  border: 0; border-bottom: 2px dashed var(--ink-soft); background: transparent; border-radius: 0;
+  padding: .3rem .1rem; font-family: var(--f-hand); font-size: 1.45rem; color: #2b4c9b;
+  transition: border-color .2s, background-size .4s var(--ease);
+  background-image: linear-gradient(var(--gold), var(--gold)); background-repeat: no-repeat;
+  background-size: 0% 3px; background-position: left bottom;
+}
+.hero__try input::placeholder { color: rgba(58, 74, 107, .45); }
+.hero__try input:focus { outline: none; border-bottom-color: transparent; background-size: 100% 3px; }
+[dir="rtl"] .hero__try input { background-position: right bottom; }
+
+/* tap the stamp for a gold star */
+.hero__stamp { cursor: pointer; }
+.hero__stamp:hover .hero__stamp-core { transform: scale(1.08) rotate(-8deg); }
+.hero__stamp-core { transition: transform .3s var(--ease); }
+html[lang="ur"] .hero__try input { font-size: 1.25rem; line-height: 2.1; }

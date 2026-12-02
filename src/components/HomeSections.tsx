@@ -41,6 +41,31 @@ export const CampusStrip: React.FC = () => {
   const track = useRef<HTMLUListElement>(null);
   // In right-to-left Urdu the strip runs the other way, so "forward" scrolls left.
   const nudge = (dir: number) => track.current?.scrollBy({ left: dir * 300 * (lang === 'ur' ? -1 : 1), behavior: 'smooth' });
+  // grab and drag the strip with a mouse, like sliding photos across a table (touch already swipes)
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const onDown = (e: React.PointerEvent<HTMLUListElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false };
+  };
+  const onMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 5) { d.moved = true; e.currentTarget.classList.add('is-dragging'); e.currentTarget.setPointerCapture(e.pointerId); }
+    if (d.moved) e.currentTarget.scrollLeft = d.left - dx;
+  };
+  const onUp = (e: React.PointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    e.currentTarget.classList.remove('is-dragging');
+    // a drag should not also count as a click on the "see the whole campus" link
+    if (d?.moved) {
+      const el = e.currentTarget;
+      const block = (ev: Event) => ev.preventDefault();
+      el.addEventListener('click', block, { capture: true });
+      window.setTimeout(() => el.removeEventListener('click', block, { capture: true }), 0);
+    }
+  };
   return (
     <section className="section campus" aria-labelledby="campus-title">
       <Doodle name="star" color="gold" style={{ top: '12%', insetInlineStart: '42%', width: 40 }} className="doodle--hide-sm" />
@@ -54,7 +79,7 @@ export const CampusStrip: React.FC = () => {
           <button type="button" onClick={() => nudge(1)} aria-label={t({ en: 'Scroll forward', ur: 'آگے' })}><Icon name="arrow" /></button>
         </div>
       </div>
-      <ul className="campus__track" ref={track} tabIndex={0} aria-label={t({ en: 'Campus facilities', ur: 'اسکول کی سہولیات' })}>
+      <ul className="campus__track" ref={track} tabIndex={0} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} aria-label={t({ en: 'Campus facilities', ur: 'اسکول کی سہولیات' })}>
         {FACILITIES.map((f, i) => (
           <li key={f.key} className="polaroid" style={{ '--r': `${(i % 2 ? 1 : -1) * (1.2 + (i % 3) * .6)}deg` } as React.CSSProperties}>
             <span className="polaroid__tape" aria-hidden="true" />
