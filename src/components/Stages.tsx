@@ -7,10 +7,26 @@ import Icon from './Icon';
 import Doodle from './Doodle';
 import './Stages.css';
 
+const MIN_AGE = 3, MAX_AGE = 16;
+const EARLY = [
+  { en: 'Playgroup', ur: 'پلے گروپ' },
+  { en: 'Nursery', ur: 'نرسری' },
+  { en: 'Prep', ur: 'پریپ' },
+];
+/** The class a child usually joins at a given age (Pakistani school system). */
+function classFor(age: number) {
+  if (age <= 5) return { stage: 0, label: EARLY[age - 3] };
+  const n = Math.min(10, age - 5);
+  return { stage: n <= 5 ? 1 : n <= 8 ? 2 : 3, label: { en: `Class ${n}`, ur: `کلاس ${n}` } };
+}
+
 /** Four pencils that grow taller from Early Years to Matric. */
 const Stages: React.FC<{ showLink?: boolean }> = ({ showLink = true }) => {
   const { t } = useLang();
   const [active, setActive] = useState(1);
+  const [age, setAge] = useState<number | null>(null);
+  const pick = (a: number) => { setAge(a); setActive(classFor(a).stage); };
+  const fit = age === null ? null : classFor(age);
   const { ref, inView } = useInView<HTMLDivElement>(0.3);
   const stage = STAGES[active];
 
@@ -29,6 +45,34 @@ const Stages: React.FC<{ showLink?: boolean }> = ({ showLink = true }) => {
         </div>
 
         <div className="stages__layout">
+          <div className="stages__side">
+          <div className="age-ruler">
+            <label htmlFor="age-range" className="age-ruler__q hand">{t({ en: 'How old is your child?', ur: 'آپ کے بچے کی عمر کتنی ہے؟' })}</label>
+            <div className="age-ruler__track">
+              <input
+                id="age-range"
+                type="range"
+                min={MIN_AGE}
+                max={MAX_AGE}
+                step={1}
+                value={age ?? 7}
+                className={age === null ? 'is-idle' : ''}
+                aria-valuetext={fit ? `${age} · ${t(fit.label)}` : undefined}
+                onChange={(e) => pick(Number(e.target.value))}
+                onClick={(e) => pick(Number((e.target as HTMLInputElement).value))}
+              />
+              <ol className="age-ruler__ticks" aria-hidden="true">
+                {Array.from({ length: MAX_AGE - MIN_AGE + 1 }, (_, i) => (
+                  <li key={i} className={age === i + MIN_AGE ? 'is-on' : ''}><span>{i + MIN_AGE}</span></li>
+                ))}
+              </ol>
+            </div>
+            <p className="age-ruler__answer" aria-live="polite">
+              {fit
+                ? <>{t({ en: `At ${age}, your child would usually join `, ur: `${age} سال کی عمر میں بچہ عموماً ` })}<strong key={age}>{t(fit.label)}</strong>{t({ en: '.', ur: ' میں داخل ہوتا ہے۔' })}</>
+                : t({ en: 'Slide the ruler to see which class fits.', ur: 'پیمانہ کھسکائیں اور دیکھیں کون سی کلاس موزوں ہے۔' })}
+            </p>
+          </div>
           <div ref={ref} className={`stages__pencils ${inView ? 'is-in' : ''}`} role="tablist" aria-label={t({ en: 'School stages', ur: 'اسکول کے مراحل' })}>
             {STAGES.map((s, i) => (
               <button
@@ -51,6 +95,7 @@ const Stages: React.FC<{ showLink?: boolean }> = ({ showLink = true }) => {
                 </span>
               </button>
             ))}
+          </div>
           </div>
 
           <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${stage.key}`} className="stages__panel card paper" key={stage.key}>

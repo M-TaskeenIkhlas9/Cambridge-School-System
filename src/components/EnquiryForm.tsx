@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Icon from './Icon';
 import { CLASS_OPTIONS, SCHOOL, whatsappLink } from '../data/school';
 import { useLang } from '../i18n/lang';
+import { celebrate } from './celebrate';
 import './EnquiryForm.css';
 
 type Mode = 'admission' | 'contact';
@@ -75,6 +76,7 @@ const EnquiryForm: React.FC<{ mode: Mode }> = ({ mode }) => {
         ].filter(Boolean) as string[])
       : [t(MSG.hello), f.message, '', `${f.parent} · ${f.phone}`];
     window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener');
+    celebrate(e.currentTarget.querySelector('button[type="submit"]'), 20);
     setSent(true);
   };
 

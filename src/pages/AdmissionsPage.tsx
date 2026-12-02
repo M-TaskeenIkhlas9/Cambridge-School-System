@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PageHead from '../components/PageHead';
 import EnquiryForm from '../components/EnquiryForm';
 import Reveal from '../components/Reveal';
@@ -6,6 +6,7 @@ import Icon from '../components/Icon';
 import { Journey } from '../components/HomeSections';
 import { DOCUMENTS, SCHOOL } from '../data/school';
 import { MarkedText, useLang } from '../i18n/lang';
+import { celebrate } from '../components/celebrate';
 import './Pages.css';
 
 const AdmissionsPage: React.FC = () => {
@@ -13,6 +14,9 @@ const AdmissionsPage: React.FC = () => {
   const [have, setHave] = useState<boolean[]>(() => DOCUMENTS.map(() => false));
   const done = have.filter(Boolean).length;
   const total = DOCUMENTS.length;
+  const countRef = useRef<HTMLParagraphElement>(null);
+  // every document ticked: a burst of gold stars from the counter
+  useEffect(() => { if (done === total) celebrate(countRef.current, 24); }, [done, total]);
 
   return (
     <main id="main">
@@ -49,7 +53,7 @@ const AdmissionsPage: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <p className="docs__count hand" aria-live="polite">
+              <p ref={countRef} className={`docs__count hand ${done === total ? 'is-done' : ''}`} aria-live="polite">
                 {done === total
                   ? t({ en: 'All set! See you soon.', ur: 'سب تیار! جلد ملاقات ہو گی۔' })
                   : t({ en: `${done} of ${total} ready`, ur: `${total} میں سے ${done} تیار` })}

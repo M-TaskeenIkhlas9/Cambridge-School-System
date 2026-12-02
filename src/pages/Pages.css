@@ -88,3 +88,7 @@
 
 /* 404 */
 .not-found__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; animation: ph-rise .8s var(--ease) .36s both; }
+/* all documents ticked: the counter gets a teacher's gold star */
+.docs__count.is-done { color: var(--leaf); animation: done-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.docs__count.is-done::before { content: "★ "; color: var(--gold); }
+@keyframes done-pop { from { transform: scale(.7) rotate(-6deg); } }

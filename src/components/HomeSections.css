@@ -82,3 +82,8 @@
 .visit__map iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 12px; filter: saturate(.85); }
 .visit__pin { position: absolute; top: -1.3rem; inset-inline-start: 1.5rem; background: var(--margin); color: var(--white); padding: .2rem .9rem; border-radius: 8px; font-size: 1.2rem; transform: rotate(-4deg); font-weight: 700; }
 @media (max-width: 860px) { .visit__grid { grid-template-columns: 1fr; } }
+/* mouse drag on the campus strip */
+@media (hover: hover) { .campus__track { cursor: grab; } }
+.campus__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.campus__track.is-dragging .polaroid { transform: rotate(calc(var(--r) * 1.6)) scale(.98); }
+.campus__track img { -webkit-user-drag: none; }

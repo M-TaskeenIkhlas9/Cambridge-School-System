@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import LiveTimetable from './LiveTimetable';
 import Doodle from './Doodle';
 import { useLang } from '../i18n/lang';
+import { celebrate } from './celebrate';
 import './Hero.css';
 
 const TITLE = {
@@ -12,9 +13,24 @@ const TITLE = {
 };
 
 const Hero: React.FC = () => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const [name, setName] = useState('');
+  const stamp = useRef<HTMLDivElement>(null);
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [l1, l2, l3] = t(TITLE);
+  // "Try it": the headline rewrites itself with the visitor's own child's name
+  const child = name.replace(/\s+/g, ' ').trim();
+  const written = <span className="hero__name">{child}</span>;
+  const line2 = !child ? l2 : lang === 'ur' ? <>جہاں {written}</> : <>{written} is</>;
+  const goldStar = () => {
+    const el = stamp.current;
+    if (!el || reduceMotion) return;
+    el.animate(
+      [{ transform: 'scale(1) rotate(0)' }, { transform: 'scale(1.18) rotate(200deg)' }, { transform: 'scale(1) rotate(360deg)' }],
+      { duration: 800, easing: 'cubic-bezier(.3, 1.4, .5, 1)' },
+    );
+    celebrate(el, 22);
+  };
   return (
   <section className="hero paper margin-line" aria-labelledby="hero-title">
     {/* paper plane drifting across the page, along a dotted trail */}
@@ -46,7 +62,7 @@ const Hero: React.FC = () => {
 
         <h1 id="hero-title" className="hero__title">
           <span className="hero__line">{l1}</span>
-          <span className="hero__line">{l2}</span>
+          <span className="hero__line">{line2}</span>
           <span className="hero__line hero__known">
             {l3}
             <svg className="hero__underline" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
@@ -68,12 +84,25 @@ const Hero: React.FC = () => {
           <Link to="/contact" className="btn btn-ghost">{t({ en: 'Book a campus visit', ur: 'اسکول دیکھنے آئیں' })}</Link>
         </div>
 
+        <label className="hero__try">
+          <span className="hero__try-label hand">{t({ en: 'Try it: type your child’s name', ur: 'آزمائیں: اپنے بچے کا نام لکھیں' })}</span>
+          <input
+            type="text"
+            value={name}
+            maxLength={16}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={t({ en: 'e.g. Ayesha', ur: 'مثلاً عائشہ' })}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </label>
+
         <p className="hero__urdu" lang="ur" dir="rtl">علم روشنی ہے</p>
         <p className="hero__urdu-en hand" lang="en" dir="ltr">“Knowledge is light”</p>
       </div>
 
       <div className="hero__side">
-        <div className="hero__stamp" aria-hidden="true">
+        <div className="hero__stamp" ref={stamp} aria-hidden="true" onClick={goldStar} title={t({ en: 'Tap for a gold star', ur: 'سنہری ستارے کے لیے ٹیپ کریں' })}>
           <svg viewBox="0 0 120 120" direction="ltr">
             <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
             <circle cx="60" cy="60" r="56" />
