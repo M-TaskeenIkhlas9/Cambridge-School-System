@@ -4,6 +4,7 @@ import EnquiryForm from '../components/EnquiryForm';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import { Journey } from '../components/HomeSections';
+import Faq from '../components/Faq';
 import { DOCUMENTS, SCHOOL } from '../data/school';
 import { MarkedText, useLang } from '../i18n/lang';
 import { celebrate } from '../components/celebrate';
@@ -76,6 +77,7 @@ const AdmissionsPage: React.FC = () => {
 
       <div className="section-gap" />
       <Journey />
+      <Faq />
     </main>
   );
 };

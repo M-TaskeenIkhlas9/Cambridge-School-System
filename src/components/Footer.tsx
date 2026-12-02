@@ -32,6 +32,7 @@ const Footer: React.FC = () => {
         <div>
           <h2 className="footer__title">{t({ en: 'Explore', ur: 'مزید دیکھیں' })}</h2>
           <ul className="footer__links">
+            <li><Link to="/about">{t({ en: 'About the school', ur: 'اسکول کا تعارف' })}</Link></li>
             <li><Link to="/academics">{t({ en: 'Classes & subjects', ur: 'کلاسیں اور مضامین' })}</Link></li>
             <li><Link to="/facilities">{t({ en: 'Our campus', ur: 'ہمارا اسکول' })}</Link></li>
             <li><Link to="/admissions">{t({ en: 'Admissions', ur: 'داخلے' })}</Link></li>
@@ -48,6 +49,7 @@ const Footer: React.FC = () => {
               ur: 'السلام علیکم، مجھے داخلوں کے بارے میں معلومات چاہییں۔',
             }))} target="_blank" rel="noreferrer">{t({ en: 'Message on WhatsApp', ur: 'واٹس ایپ پر پیغام بھیجیں' })}</a></li>
             <li><Icon name="pin" /><span>{t(SCHOOL.address)}</span></li>
+            <li><Icon name="facebook" /><a href={SCHOOL.facebook} target="_blank" rel="noreferrer">{t({ en: 'Facebook page', ur: 'فیس بک پیج' })}</a></li>
           </ul>
         </div>
 
@@ -60,7 +62,7 @@ const Footer: React.FC = () => {
         </div>
       </div>
       <div className="wrap footer__bottom">
-        <p>© {new Date().getFullYear()} {t(SCHOOL.name)} {t(SCHOOL.town)}</p>
+        <p>© {new Date().getFullYear()} {t(SCHOOL.name)} {t(SCHOOL.town)} · {t({ en: `Regd. No. ${SCHOOL.regNo}`, ur: `رجسٹریشن نمبر ${SCHOOL.regNo}` })}</p>
         <p className="hand">{t({ en: 'Made with care for our students ✎', ur: 'اپنے طلبہ کے لیے محبت سے بنایا گیا ✎' })}</p>
       </div>
     </footer>

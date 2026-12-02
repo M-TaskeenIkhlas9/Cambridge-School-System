@@ -1,0 +1,43 @@
+.year { background: var(--white); }
+.year__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.6rem 1.1rem; perspective: 1400px; }
+
+/* each month is a spiral-bound calendar page that flips down into place */
+.month {
+  position: relative; padding: 1.5rem .95rem 1rem; border-radius: 6px 6px 10px 10px;
+  background: var(--paper) repeating-linear-gradient(to bottom, transparent 0 calc(1.7rem - 1px), var(--rule) calc(1.7rem - 1px) 1.7rem);
+  background-position: 0 2.6rem; border: 1.5px solid rgba(20, 37, 74, .14);
+  box-shadow: 0 10px 18px -12px rgba(20, 37, 74, .45);
+  transform-origin: top center; opacity: 0; transform: rotateX(-80deg);
+  transition: opacity .5s var(--ease), transform .7s cubic-bezier(.3, 1.4, .5, 1), box-shadow .3s;
+  transition-delay: calc(var(--i) * 55ms);
+}
+.year__grid.is-in .month { opacity: 1; transform: none; }
+.year__grid.is-in .month:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 18px 26px -14px rgba(20, 37, 74, .5); transition-delay: 0s; }
+
+.month__rings {
+  position: absolute; top: -9px; inset-inline: 14%; height: 18px;
+  background: radial-gradient(circle at 50% 70%, var(--ink) 0 3.5px, transparent 4px) 0 0 / 20% 100% repeat-x;
+}
+.month__name { font-size: 1.2rem; padding-bottom: .35rem; border-bottom: 2px solid var(--margin); margin-bottom: .45rem; }
+.month__items { list-style: none; margin: 0; padding: 0; display: grid; font-size: .86rem; line-height: 1.7rem; color: var(--ink-soft); }
+.month__items li::before { content: "• "; color: var(--gold-deep); font-weight: 800; }
+
+.month--holiday { background-color: #fdf3d9; }
+.month__stamp {
+  position: absolute; top: .9rem; inset-inline-end: .5rem; padding: .05rem .45rem; border: 2px solid var(--gold-deep);
+  color: #8a6008; border-radius: 6px; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  transform: rotate(8deg); background: rgba(255, 255, 255, .6);
+}
+
+/* this month gets circled in red pen */
+.month.is-now { border-color: var(--margin); box-shadow: 0 0 0 3px rgba(217, 73, 59, .18), 0 14px 24px -14px rgba(20, 37, 74, .5); }
+.month.is-now .month__name { color: #b3362b; }
+.month__now { position: absolute; bottom: -1.5rem; inset-inline-start: .6rem; font-size: 1.05rem; font-weight: 700; color: #b3362b; transform: rotate(-3deg); animation: now-bob 2.4s ease-in-out infinite; }
+@keyframes now-bob { 50% { transform: rotate(-3deg) translateY(-3px); } }
+
+@media (max-width: 1100px) { .year__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .year__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem .8rem; } }
+@media (prefers-reduced-motion: reduce) { .month { opacity: 1; transform: none; } }
+
+html[lang="ur"] .month__items { line-height: 2; font-size: .9rem; }
+html[lang="ur"] .month { background-image: none; }

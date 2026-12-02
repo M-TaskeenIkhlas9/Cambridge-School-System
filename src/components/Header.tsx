@@ -8,6 +8,7 @@ import './Header.css';
 
 const LINKS: { to: string; label: Bi }[] = [
   { to: '/', label: { en: 'Home', ur: 'ہوم' } },
+  { to: '/about', label: { en: 'About', ur: 'تعارف' } },
   { to: '/academics', label: { en: 'Academics', ur: 'تعلیم' } },
   { to: '/facilities', label: { en: 'Campus', ur: 'سہولیات' } },
   { to: '/admissions', label: { en: 'Admissions', ur: 'داخلے' } },
@@ -83,8 +84,8 @@ const Header: React.FC = () => {
         </nav>
 
         <div className="site-header__cta">
-          <a href={SCHOOL.phoneHref} className="site-header__phone" dir="ltr">
-            <Icon name="phone" /> {SCHOOL.phoneDisplay}
+          <a href={SCHOOL.phoneHref} className="site-header__phone" dir="ltr" title={SCHOOL.phoneDisplay}>
+            <Icon name="phone" /> <span className="site-header__num">{SCHOOL.phoneDisplay}</span>
           </a>
           <Link to="/admissions" className="btn btn-gold btn-sm">{t(APPLY)}</Link>
         </div>

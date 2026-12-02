@@ -12,6 +12,10 @@ export const PAGE_META: Record<string, Meta> = {
     title: 'The Cambridge School System Muridke · Playgroup to Matric',
     description: 'The Cambridge School System Muridke: Playgroup to Matric. Strong academics, Islamic values and teachers who know every child by name. Admissions open.',
   },
+  '/about': {
+    title: 'About us · The Cambridge School System Muridke (Regd. 2994)',
+    description: 'A registered English-medium school in Canal Park, Muridke, from Playgroup to Matric (BISE Lahore). Our mission, values, principal’s message and answers to parents’ questions.',
+  },
   '/academics': {
     title: 'Academics · Playgroup to Matric · Cambridge School Muridke',
     description: 'What your child learns at each stage, from phonics in Playgroup to Matric board exam preparation in the Science and Computer groups.',
@@ -33,6 +37,7 @@ export const PAGE_META: Record<string, Meta> = {
 // Browser-tab titles for visitors reading in Urdu.
 const UR_TITLES: Record<string, string> = {
   '/': 'دی کیمبرج اسکول سسٹم مریدکے · پلے گروپ سے میٹرک تک',
+  '/about': 'تعارف · دی کیمبرج اسکول سسٹم مریدکے',
   '/academics': 'تعلیم · پلے گروپ سے میٹرک تک · کیمبرج اسکول مریدکے',
   '/admissions': 'داخلے 2027–28 · کیمبرج اسکول سسٹم مریدکے',
   '/facilities': 'اسکول اور سہولیات · کیمبرج اسکول سسٹم مریدکے',

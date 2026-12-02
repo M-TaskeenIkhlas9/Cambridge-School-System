@@ -92,3 +92,52 @@
 .docs__count.is-done { color: var(--leaf); animation: done-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
 .docs__count.is-done::before { content: "★ "; color: var(--gold); }
 @keyframes done-pop { from { transform: scale(.7) rotate(-6deg); } }
+
+/* ============ About page ============ */
+.about-glance { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.about-glance__copy { display: grid; gap: 1rem; justify-items: start; }
+.about-glance__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
+
+/* the facts card reads like a school certificate: double rule border, crest, seal */
+.cert { position: relative; padding: 1.8rem clamp(1.2rem, 3vw, 2.2rem) 2rem; background: #fffdf6; border: 2px solid var(--ink); outline: 1.5px solid var(--gold); outline-offset: -9px; transform: rotate(.6deg); transition: transform .4s var(--ease); }
+.cert:hover { transform: rotate(0); }
+.cert__head { display: flex; align-items: center; gap: .9rem; padding-bottom: 1rem; margin-bottom: .6rem; border-bottom: 2px solid var(--ink); }
+.cert__crest { width: 48px; height: auto; flex: none; }
+.cert__school { font-family: var(--f-display); font-size: 1.25rem; line-height: 1.2; }
+.cert__town { font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
+.cert__rows { margin: 0; display: grid; }
+.cert__row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1.5px dashed var(--rule); opacity: 0; transform: translateX(-10px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 90ms + 250ms); }
+.cert.is-in .cert__row { opacity: 1; transform: none; }
+.cert__row dt { font-weight: 700; color: var(--ink-soft); font-size: .9rem; }
+.cert__row dd { margin: 0; font-weight: 600; }
+.cert__seal {
+  position: absolute; bottom: -26px; inset-inline-end: 22px; width: 92px; height: 92px; border-radius: 50%;
+  display: grid; place-content: center; text-align: center; line-height: 1.1; font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em;
+  color: #b3362b; border: 3px double #b3362b; background: rgba(255, 253, 246, .9); transform: rotate(-14deg) scale(0);
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) 1s;
+}
+.cert__seal b { font-size: 1.5rem; letter-spacing: 0; font-family: 'Figtree', system-ui, sans-serif; }
+.cert.is-in .cert__seal { transform: rotate(-14deg) scale(1); }
+
+.mv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; max-width: 980px; margin-inline: auto; }
+.mv__card { padding: 2rem; display: grid; gap: .7rem; border-top: 6px solid var(--gold); }
+.mv__card + .mv__card { border-top-color: var(--ink); }
+.mv__card h3 { font-size: var(--step-2); }
+.mv__card p { font-size: 1.08rem; color: var(--ink-soft); line-height: 1.7; }
+
+.values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.value { padding: 1.6rem 1.4rem; display: grid; gap: .5rem; align-content: start; transition: transform .35s var(--ease), box-shadow .35s; }
+.value:hover { transform: translateY(-6px) rotate(-1deg); }
+.value__word { font-family: "Noto Nastaliq Urdu", serif; font-size: 2.6rem; line-height: 2.3; margin-bottom: .2rem; color: var(--gold-deep); justify-self: start; transition: transform .4s var(--ease), color .3s; }
+.value:hover .value__word { transform: scale(1.12) rotate(-4deg); color: var(--margin); }
+.value h3 { font-size: 1.2rem; }
+.value p { color: var(--ink-soft); font-size: .98rem; }
+
+@media (max-width: 1000px) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .about-glance, .mv { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .values { grid-template-columns: 1fr; } .cert__row { grid-template-columns: 1fr; gap: .1rem; } }
+html[lang="ur"] .cert__school { font-family: var(--f-urdu); line-height: 1.9; }
+html[lang="ur"] .cert__row dd, html[lang="ur"] .cert__row dt { line-height: 1.9; }
+@media (prefers-reduced-motion: reduce) { .cert__row { opacity: 1; transform: none; } .cert__seal { transform: rotate(-14deg); } }
+/* on phones the seal sits below the last row instead of over it */
+@media (max-width: 860px) { .cert { padding-bottom: 4.2rem; } .cert__seal { width: 80px; height: 80px; bottom: -22px; } }
