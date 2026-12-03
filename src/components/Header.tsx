@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Crest from './Crest';
 import Icon from './Icon';
+import SiteSearch from './SiteSearch';
 import { SCHOOL } from '../data/school';
 import { Bi, useLang } from '../i18n/lang';
 import './Header.css';
@@ -90,6 +91,7 @@ const Header: React.FC = () => {
           <Link to="/admissions" className="btn btn-gold btn-sm">{t(APPLY)}</Link>
         </div>
 
+        <SiteSearch className="search-btn--head" />
         <LangSwitch />
 
         <button
@@ -116,6 +118,7 @@ const Header: React.FC = () => {
             ))}
           </ul>
           <div className="drawer__cta">
+            <SiteSearch className="search-btn--wide" label />
             <Link to="/admissions" className="btn btn-gold" tabIndex={open ? 0 : -1}>{t(APPLY)} <Icon name="arrow" /></Link>
             <a href={SCHOOL.phoneHref} className="btn btn-ghost" tabIndex={open ? 0 : -1}><Icon name="phone" /> <span dir="ltr">{SCHOOL.phoneDisplay}</span></a>
           </div>

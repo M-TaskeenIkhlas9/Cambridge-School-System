@@ -3,6 +3,7 @@ import Icon from './Icon';
 import { CLASS_OPTIONS, SCHOOL, whatsappLink } from '../data/school';
 import { useLang } from '../i18n/lang';
 import { celebrate } from './celebrate';
+import ShareSchool from './ShareSchool';
 import './EnquiryForm.css';
 
 type Mode = 'admission' | 'contact';
@@ -90,6 +91,7 @@ const EnquiryForm: React.FC<{ mode: Mode }> = ({ mode }) => {
         <button type="button" className="btn btn-ghost" onClick={() => { setF(EMPTY); setSent(false); }}>
           {t(isAdmission ? L.againAdmission : L.againContact)}
         </button>
+        {isAdmission && <ShareSchool />}
       </div>
     );
   }

@@ -13,7 +13,7 @@ const Faq: React.FC<{ limit?: number }> = ({ limit }) => {
   const items = limit ? FAQS.slice(0, limit) : FAQS;
 
   return (
-    <section className="section faq paper" aria-labelledby={`${base}-title`}>
+    <section id="faq" className="section faq paper" aria-labelledby={`${base}-title`}>
       <div className="wrap faq__wrap">
         <div className="section-head">
           <span className="eyebrow">{t({ en: 'Questions parents ask', ur: 'والدین کے سوالات' })}</span>

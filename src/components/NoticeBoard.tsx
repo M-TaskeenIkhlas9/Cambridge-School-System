@@ -17,7 +17,7 @@ const NoticeBoard: React.FC = () => {
   if (live.length === 0) return null;
 
   return (
-    <section className="section notices" aria-labelledby="notices-title">
+    <section id="notices" className="section notices" aria-labelledby="notices-title">
       <Doodle name="sparkle" className="notices__doodle-a" color="gold" />
       <div className="wrap">
         <div className="section-head">

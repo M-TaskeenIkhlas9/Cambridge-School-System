@@ -16,6 +16,14 @@ export const PAGE_META: Record<string, Meta> = {
     title: 'About us · The Cambridge School System Muridke (Regd. 2994)',
     description: 'A registered English-medium school in Canal Park, Muridke, from Playgroup to Matric (BISE Lahore). Our mission, values, principal’s message and answers to parents’ questions.',
   },
+  '/careers': {
+    title: 'Teach with us · Careers at Cambridge School System Muridke',
+    description: 'Teaching posts at The Cambridge School System Muridke: early years, primary, science, maths, English, computer and Islamiat teachers. Send your details on WhatsApp.',
+  },
+  '/admission-form': {
+    title: 'Printable admission form 2027–28 · Cambridge School System Muridke',
+    description: 'Print the bilingual admission form, fill it by hand and bring it to the school office with the documents.',
+  },
   '/academics': {
     title: 'Academics · Playgroup to Matric · Cambridge School Muridke',
     description: 'What your child learns at each stage, from phonics in Playgroup to Matric board exam preparation in the Science and Computer groups.',
@@ -38,6 +46,8 @@ export const PAGE_META: Record<string, Meta> = {
 const UR_TITLES: Record<string, string> = {
   '/': 'دی کیمبرج اسکول سسٹم مریدکے · پلے گروپ سے میٹرک تک',
   '/about': 'تعارف · دی کیمبرج اسکول سسٹم مریدکے',
+  '/careers': 'ملازمتیں · کیمبرج اسکول سسٹم مریدکے',
+  '/admission-form': 'داخلہ فارم (پرنٹ) · کیمبرج اسکول سسٹم مریدکے',
   '/academics': 'تعلیم · پلے گروپ سے میٹرک تک · کیمبرج اسکول مریدکے',
   '/admissions': 'داخلے 2027–28 · کیمبرج اسکول سسٹم مریدکے',
   '/facilities': 'اسکول اور سہولیات · کیمبرج اسکول سسٹم مریدکے',

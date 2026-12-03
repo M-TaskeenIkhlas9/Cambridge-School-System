@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import LiveTimetable from './LiveTimetable';
 import Doodle from './Doodle';
+import Crest from './Crest';
 import { useLang } from '../i18n/lang';
 import { celebrate } from './celebrate';
 import './Hero.css';
@@ -16,6 +17,7 @@ const Hero: React.FC = () => {
   const { t, lang } = useLang();
   const [name, setName] = useState('');
   const stamp = useRef<HTMLDivElement>(null);
+  const [flipped, setFlipped] = useState(false);
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const [l1, l2, l3] = t(TITLE);
   // "Try it": the headline rewrites itself with the visitor's own child's name
@@ -24,11 +26,8 @@ const Hero: React.FC = () => {
   const line2 = !child ? l2 : lang === 'ur' ? <>جہاں {written}</> : <>{written} is</>;
   const goldStar = () => {
     const el = stamp.current;
+    setFlipped((f) => !f); // a 3D coin: the crest is on the back
     if (!el || reduceMotion) return;
-    el.animate(
-      [{ transform: 'scale(1) rotate(0)' }, { transform: 'scale(1.18) rotate(200deg)' }, { transform: 'scale(1) rotate(360deg)' }],
-      { duration: 800, easing: 'cubic-bezier(.3, 1.4, .5, 1)' },
-    );
     celebrate(el, 22);
   };
   return (
@@ -103,12 +102,17 @@ const Hero: React.FC = () => {
 
       <div className="hero__side">
         <div className="hero__stamp" ref={stamp} aria-hidden="true" onClick={goldStar} title={t({ en: 'Tap for a gold star', ur: 'سنہری ستارے کے لیے ٹیپ کریں' })}>
-          <svg viewBox="0 0 120 120" direction="ltr">
-            <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
-            <circle cx="60" cy="60" r="56" />
-            <text><textPath href="#ring">PLAYGROUP · PRIMARY · MIDDLE · MATRIC · </textPath></text>
-          </svg>
-          <span className="hero__stamp-core">★</span>
+          <div className={`coin ${flipped ? 'is-flipped' : ''}`}>
+            <div className="coin__face coin__front">
+              <svg viewBox="0 0 120 120" direction="ltr">
+                <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+                <circle cx="60" cy="60" r="56" />
+                <text><textPath href="#ring">PLAYGROUP · PRIMARY · MIDDLE · MATRIC · </textPath></text>
+              </svg>
+              <span className="hero__stamp-core">★</span>
+            </div>
+            <div className="coin__face coin__back"><Crest /></div>
+          </div>
         </div>
         <LiveTimetable />
       </div>

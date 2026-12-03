@@ -1,0 +1,54 @@
+/* ============================================================
+   3D layer (see Depth3D.tsx). Pure CSS transforms, no library.
+   ============================================================ */
+
+/* ---------- tilting cards + moving glare ---------- */
+:where(.promise, .value, .fac, .tile, .mv__card, .cert, .tt, .role, .parents__link, .way, .faq__item, .stages__panel, .step, .letter, .note) { position: relative; }
+.is-tilting { transition: transform .12s ease-out !important; will-change: transform; z-index: 2; }
+.glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 55%);
+  opacity: 0; transition: opacity .35s;
+}
+.is-tilting > .glare { opacity: 1; }
+
+/* ---------- hero: layers drift at different depths ---------- */
+.hero { --mx: 0; --my: 0; }
+.hero__copy, .hero__side, .hero > .doodle, .hero__flight { transition: translate .7s cubic-bezier(.2, .8, .2, 1); }
+.hero__copy { translate: calc(var(--mx) * -8px) calc(var(--my) * -5px); }
+.hero__side { translate: calc(var(--mx) * 14px) calc(var(--my) * 9px); }
+.hero > .doodle { translate: calc(var(--mx) * -30px) calc(var(--my) * -22px); }
+.hero__flight { translate: calc(var(--mx) * -14px) calc(var(--my) * -8px); }
+
+/* ---------- the stamp is a 3D coin with the crest on the back ---------- */
+.hero__stamp { perspective: 600px; }
+.coin { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, 1.35, .5, 1); }
+.hero__stamp:hover .coin { transform: rotateY(-22deg) rotateX(8deg); }
+.coin.is-flipped, .hero__stamp:hover .coin.is-flipped { transform: rotateY(180deg); }
+.coin__face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(2px); }
+.coin__back {
+  transform: rotateY(180deg) translateZ(2px);
+  background: radial-gradient(circle at 35% 30%, #f8d877, var(--gold) 45%, var(--gold-deep));
+  border: 2px solid var(--ink); box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .3);
+}
+.hero__stamp .coin__back svg { position: static; inset: auto; animation: none; width: 48%; height: auto; filter: drop-shadow(0 2px 0 rgba(20, 37, 74, .3)); }
+.hero__stamp .coin__back text { font-family: 'Young Serif', Georgia, serif; font-size: 26px; font-weight: 400; letter-spacing: 0; fill: var(--gold); }
+/* the coin's edge, so it has thickness while it turns */
+.coin::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--gold-deep); transform: translateZ(0); }
+
+/* ---------- campus coverflow ---------- */
+.campus__track { perspective: 1100px; }
+.campus__track .polaroid { transform: rotateY(calc(var(--cf, 0) * -26deg)) rotate(var(--r)) scale(calc(1 - var(--cfa, 0) * .07)); transition: transform .3s ease-out; }
+.campus__track .polaroid:hover { transform: rotateY(0) rotate(0) translateY(-8px) scale(1.03); }
+.campus__track.is-dragging .polaroid, .campus__track.is-dragging .polaroid:hover { transform: rotateY(calc(var(--cf, 0) * -32deg)) rotate(calc(var(--r) * 1.6)) scale(.98); }
+
+/* ---------- sections tip up into place ---------- */
+.reveal { transform: perspective(900px) translateY(26px) rotateX(14deg); transform-origin: 50% 100%; }
+.reveal.is-in { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__copy, .hero__side, .hero > .doodle, .hero__flight { translate: none; }
+  .campus__track .polaroid, .campus__track .polaroid:hover { transform: rotate(var(--r)); }
+  .reveal { transform: none; }
+  .coin { transition: none; }
+}

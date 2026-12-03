@@ -23,6 +23,9 @@ export const SCHOOL = {
   officeHours: { en: 'Mon – Sat · 8:00 am – 2:00 pm', ur: 'پیر تا ہفتہ · صبح 8:00 سے دوپہر 2:00 تک' } as Bi,
 };
 
+// First day of the next session (Punjab schools start in April)
+export const SESSION_START = '2027-04-01';
+
 export const whatsappLink = (text: string) =>
   `https://wa.me/${SCHOOL.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -263,48 +266,49 @@ export const NOTICES: Notice[] = [
 ];
 
 /* ---------- The school year (Punjab calendar, April to March) ---------- */
-export type Month = { key: string; name: Bi; items: Bi[]; holiday?: boolean };
+export type DayKind = 'school' | 'exam' | 'holiday' | 'event';
+export type Month = { key: string; name: Bi; items: { kind: DayKind; text: Bi }[]; holiday?: boolean };
 // Month-level plan. Exact dates (Eid, vacations) follow the Punjab government
 // announcements and are posted on the notice board.
 export const SCHOOL_YEAR: Month[] = [
   { key: 'apr', name: { en: 'April', ur: 'اپریل' }, items: [
-    { en: 'New session begins', ur: 'نیا سیشن شروع' },
-    { en: 'Books and diaries issued', ur: 'کتابیں اور ڈائریاں تقسیم' }] },
+    { kind: 'school', text: { en: 'New session begins', ur: 'نیا سیشن شروع' } },
+    { kind: 'school', text: { en: 'Books and diaries issued', ur: 'کتابیں اور ڈائریاں تقسیم' } }] },
   { key: 'may', name: { en: 'May', ur: 'مئی' }, items: [
-    { en: 'First monthly tests', ur: 'پہلے ماہانہ ٹیسٹ' },
-    { en: 'Report to parents', ur: 'والدین کو رپورٹ' }] },
+    { kind: 'exam', text: { en: 'First monthly tests', ur: 'پہلے ماہانہ ٹیسٹ' } },
+    { kind: 'school', text: { en: 'Report to parents', ur: 'والدین کو رپورٹ' } }] },
   { key: 'jun', name: { en: 'June', ur: 'جون' }, holiday: true, items: [
-    { en: 'Summer vacation begins', ur: 'گرمیوں کی چھٹیاں شروع' },
-    { en: 'Holiday homework', ur: 'چھٹیوں کا کام' }] },
+    { kind: 'holiday', text: { en: 'Summer vacation begins', ur: 'گرمیوں کی چھٹیاں شروع' } },
+    { kind: 'school', text: { en: 'Holiday homework', ur: 'چھٹیوں کا کام' } }] },
   { key: 'jul', name: { en: 'July', ur: 'جولائی' }, holiday: true, items: [
-    { en: 'Summer vacation', ur: 'گرمیوں کی چھٹیاں' },
-    { en: 'Summer camp (optional)', ur: 'سمر کیمپ (اختیاری)' }] },
+    { kind: 'holiday', text: { en: 'Summer vacation', ur: 'گرمیوں کی چھٹیاں' } },
+    { kind: 'event', text: { en: 'Summer camp (optional)', ur: 'سمر کیمپ (اختیاری)' } }] },
   { key: 'aug', name: { en: 'August', ur: 'اگست' }, items: [
-    { en: 'School reopens', ur: 'اسکول دوبارہ کھلتا ہے' },
-    { en: '14 Aug · Independence Day show', ur: '14 اگست · یومِ آزادی کا پروگرام' }] },
+    { kind: 'school', text: { en: 'School reopens', ur: 'اسکول دوبارہ کھلتا ہے' } },
+    { kind: 'event', text: { en: '14 Aug · Independence Day show', ur: '14 اگست · یومِ آزادی کا پروگرام' } }] },
   { key: 'sep', name: { en: 'September', ur: 'ستمبر' }, items: [
-    { en: 'First term exams', ur: 'پہلی ٹرم کے امتحان' },
-    { en: '6 Sep · Defence Day', ur: '6 ستمبر · یومِ دفاع' }] },
+    { kind: 'exam', text: { en: 'First term exams', ur: 'پہلی ٹرم کے امتحان' } },
+    { kind: 'event', text: { en: '6 Sep · Defence Day', ur: '6 ستمبر · یومِ دفاع' } }] },
   { key: 'oct', name: { en: 'October', ur: 'اکتوبر' }, items: [
-    { en: 'Parent–teacher meeting', ur: 'والدین اور اساتذہ کی ملاقات' },
-    { en: 'Science exhibition', ur: 'سائنس نمائش' }] },
+    { kind: 'school', text: { en: 'Parent–teacher meeting', ur: 'والدین اور اساتذہ کی ملاقات' } },
+    { kind: 'event', text: { en: 'Science exhibition', ur: 'سائنس نمائش' } }] },
   { key: 'nov', name: { en: 'November', ur: 'نومبر' }, items: [
-    { en: '9 Nov · Iqbal Day', ur: '9 نومبر · یومِ اقبال' },
-    { en: 'Speech and naat competitions', ur: 'تقریر اور نعت کے مقابلے' }] },
+    { kind: 'event', text: { en: '9 Nov · Iqbal Day', ur: '9 نومبر · یومِ اقبال' } },
+    { kind: 'event', text: { en: 'Speech and naat competitions', ur: 'تقریر اور نعت کے مقابلے' } }] },
   { key: 'dec', name: { en: 'December', ur: 'دسمبر' }, items: [
-    { en: 'Second term exams', ur: 'دوسری ٹرم کے امتحان' },
-    { en: '25 Dec · Quaid Day', ur: '25 دسمبر · یومِ قائد' },
-    { en: 'Winter vacation begins', ur: 'سردیوں کی چھٹیاں شروع' }] },
+    { kind: 'exam', text: { en: 'Second term exams', ur: 'دوسری ٹرم کے امتحان' } },
+    { kind: 'event', text: { en: '25 Dec · Quaid Day', ur: '25 دسمبر · یومِ قائد' } },
+    { kind: 'holiday', text: { en: 'Winter vacation begins', ur: 'سردیوں کی چھٹیاں شروع' } }] },
   { key: 'jan', name: { en: 'January', ur: 'جنوری' }, items: [
-    { en: 'School reopens', ur: 'اسکول دوبارہ کھلتا ہے' },
-    { en: 'Matric send-up exams', ur: 'میٹرک کے سینڈ اپ امتحان' }] },
+    { kind: 'school', text: { en: 'School reopens', ur: 'اسکول دوبارہ کھلتا ہے' } },
+    { kind: 'exam', text: { en: 'Matric send-up exams', ur: 'میٹرک کے سینڈ اپ امتحان' } }] },
   { key: 'feb', name: { en: 'February', ur: 'فروری' }, items: [
-    { en: 'Annual sports day', ur: 'سالانہ اسپورٹس ڈے' },
-    { en: '5 Feb · Kashmir Day', ur: '5 فروری · یومِ کشمیر' }] },
+    { kind: 'event', text: { en: 'Annual sports day', ur: 'سالانہ اسپورٹس ڈے' } },
+    { kind: 'event', text: { en: '5 Feb · Kashmir Day', ur: '5 فروری · یومِ کشمیر' } }] },
   { key: 'mar', name: { en: 'March', ur: 'مارچ' }, items: [
-    { en: 'Annual exams', ur: 'سالانہ امتحان' },
-    { en: '23 Mar · Pakistan Day', ur: '23 مارچ · یومِ پاکستان' },
-    { en: 'Result day', ur: 'رزلٹ ڈے' }] },
+    { kind: 'exam', text: { en: 'Annual exams', ur: 'سالانہ امتحان' } },
+    { kind: 'event', text: { en: '23 Mar · Pakistan Day', ur: '23 مارچ · یومِ پاکستان' } },
+    { kind: 'event', text: { en: 'Result day', ur: 'رزلٹ ڈے' } }] },
 ];
 
 /* ---------- Questions parents ask ---------- */

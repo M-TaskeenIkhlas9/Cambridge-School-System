@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Crest from './Crest';
 import Icon from './Icon';
+import ShareSchool from './ShareSchool';
 import { SCHOOL, whatsappLink } from '../data/school';
 import { useLang } from '../i18n/lang';
 import './Footer.css';
@@ -27,6 +28,7 @@ const Footer: React.FC = () => {
             en: 'Knowledge is light. Playgroup to Matric, right here in Muridke.',
             ur: 'پلے گروپ سے میٹرک تک، یہیں مریدکے میں۔',
           })}</p>
+          <ShareSchool className="footer__share" />
         </div>
 
         <div>
@@ -37,6 +39,8 @@ const Footer: React.FC = () => {
             <li><Link to="/facilities">{t({ en: 'Our campus', ur: 'ہمارا اسکول' })}</Link></li>
             <li><Link to="/admissions">{t({ en: 'Admissions', ur: 'داخلے' })}</Link></li>
             <li><Link to="/contact">{t({ en: 'Visit us', ur: 'ملنے آئیں' })}</Link></li>
+            <li><Link to="/admission-form">{t({ en: 'Printable admission form', ur: 'پرنٹ کے لیے داخلہ فارم' })}</Link></li>
+            <li><Link to="/careers">{t({ en: 'Teach with us', ur: 'ہمارے ساتھ پڑھائیں' })}</Link></li>
           </ul>
         </div>
 
