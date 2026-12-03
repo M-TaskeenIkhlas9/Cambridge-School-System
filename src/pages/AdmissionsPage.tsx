@@ -5,6 +5,8 @@ import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
 import { Journey } from '../components/HomeSections';
 import Faq from '../components/Faq';
+import SessionCountdown from '../components/SessionCountdown';
+import { Link } from 'react-router-dom';
 import { DOCUMENTS, SCHOOL } from '../data/school';
 import { MarkedText, useLang } from '../i18n/lang';
 import { celebrate } from '../components/celebrate';
@@ -29,7 +31,9 @@ const AdmissionsPage: React.FC = () => {
           en: 'Applying takes about five minutes. Send us the form, and the admission office will call you to arrange the assessment and a campus visit.',
           ur: 'درخواست دینے میں تقریباً پانچ منٹ لگتے ہیں۔ فارم بھیجیں، داخلہ آفس آپ کو فون کر کے جائزے اور اسکول کے دورے کا وقت طے کرے گا۔',
         })}
-      />
+      >
+        <SessionCountdown />
+      </PageHead>
 
       <section className="section" aria-labelledby="apply-title">
         <div className="wrap apply">
@@ -59,6 +63,16 @@ const AdmissionsPage: React.FC = () => {
                   ? t({ en: 'All set! See you soon.', ur: 'سب تیار! جلد ملاقات ہو گی۔' })
                   : t({ en: `${done} of ${total} ready`, ur: `${total} میں سے ${done} تیار` })}
               </p>
+            </Reveal>
+            <Reveal delay={150} className="apply__paper">
+              <Link to="/admission-form" className="paper-link">
+                <span className="paper-link__sheet" aria-hidden="true"><i /><i /><i /><i /></span>
+                <span>
+                  <strong>{t({ en: 'Prefer paper?', ur: 'کاغذ پر بھرنا چاہتے ہیں؟' })}</strong>
+                  {t({ en: 'Print the admission form and fill it by hand', ur: 'داخلہ فارم پرنٹ کریں اور ہاتھ سے بھریں' })}
+                </span>
+                <Icon name="arrow" />
+              </Link>
             </Reveal>
             <Reveal delay={200} className="apply__call">
               <Icon name="phone" />

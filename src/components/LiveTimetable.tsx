@@ -51,7 +51,7 @@ const LiveTimetable: React.FC = () => {
   const focus = picked ?? (current >= 0 ? current : null);
 
   return (
-    <div className="tt card" aria-label={t({ en: 'A school day at Cambridge', ur: 'کیمبرج میں اسکول کا ایک دن' })}>
+    <div id="timetable" className="tt card" aria-label={t({ en: 'A school day at Cambridge', ur: 'کیمبرج میں اسکول کا ایک دن' })}>
       <span className="tt__tape" aria-hidden="true" />
       <div className="tt__head">
         <p className="tt__title">{t({ en: 'A day at Cambridge', ur: 'کیمبرج میں ایک دن' })}</p>

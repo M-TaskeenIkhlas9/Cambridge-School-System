@@ -40,8 +40,8 @@
 .drawer__cta { display: grid; gap: .8rem; margin-top: auto; }
 .drawer__cta .btn { justify-content: center; }
 
-@media (max-width: 1140px) { .site-header__phone { display: none; } }
-@media (max-width: 1040px) {
+@media (max-width: 1200px) { .site-header__phone { display: none; } }
+@media (max-width: 1100px) {
   .nav, .site-header__cta { display: none; }
   .burger { display: block; }
 }
@@ -74,4 +74,5 @@
 .site-header__phone svg, .brand__crest { flex: none; }
 .nav__link { padding-inline: .65rem; }
 /* the crest already links home, so the "Home" text link steps aside when space is tight */
-@media (max-width: 1240px) { .nav li:first-child { display: none; } }
+@media (max-width: 1320px) { .nav li:first-child { display: none; } }
+@media (max-width: 1100px) { .search-btn--head { display: none; } }

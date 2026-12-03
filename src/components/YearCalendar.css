@@ -41,3 +41,12 @@
 
 html[lang="ur"] .month__items { line-height: 2; font-size: .9rem; }
 html[lang="ur"] .month { background-image: none; }
+
+/* filter chips: matching months stay bright, the rest fade back */
+.year__chips { margin-bottom: 2rem; }
+.year__grid.is-in .month.is-dim { opacity: .28; transform: scale(.96); filter: grayscale(.6); transition-delay: 0s; }
+.month__items li { transition: background .3s, color .3s; border-radius: 4px; }
+.month__items li.is-hit { color: var(--ink); font-weight: 700; background: linear-gradient(transparent 55%, rgba(226, 169, 40, .5) 55% 92%, transparent 92%); }
+.month__items li.k-exam::before { color: #b3362b; }
+.month__items li.k-holiday::before { color: var(--gold-deep); }
+.month__items li.k-event::before { color: #4f6fb0; }

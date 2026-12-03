@@ -1,11 +1,96 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal, { useInView } from './Reveal';
 import Icon from './Icon';
 import Doodle from './Doodle';
-import { ADMISSION_STEPS, FACILITIES, PROMISES, SCHOOL, whatsappLink } from '../data/school';
-import { useLang } from '../i18n/lang';
+import { ADMISSION_STEPS, CLASS_OPTIONS, FACILITIES, IconName, PROMISES, SCHOOL, STAGES, whatsappLink } from '../data/school';
+import { Bi, useLang } from '../i18n/lang';
 import './HomeSections.css';
+
+/* ---------- Proof strip: true numbers, counted up when they come into view ---------- */
+const CountUp: React.FC<{ to: number; run: boolean }> = ({ to, run }) => {
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => {
+    if (!run) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setN(to); return; }
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 1200);
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [run, to]);
+  return <>{n}</>;
+};
+
+export const ProofStrip: React.FC = () => {
+  const { t } = useLang();
+  const { ref, inView } = useInView<HTMLUListElement>(0.4);
+  const stats: { n: number; label: Bi; sub: Bi }[] = [
+    { n: CLASS_OPTIONS.length, label: { en: 'classes', ur: 'کلاسیں' }, sub: { en: 'Playgroup to Class 10', ur: 'پلے گروپ سے دہم تک' } },
+    { n: STAGES.length, label: { en: 'stages, one school', ur: 'مراحل، ایک اسکول' }, sub: { en: 'No change of school till Matric', ur: 'میٹرک تک اسکول بدلنے کی ضرورت نہیں' } },
+    { n: FACILITIES.length, label: { en: 'facilities', ur: 'سہولیات' }, sub: { en: 'Labs, library, ground and more', ur: 'لیبز، لائبریری، میدان اور مزید' } },
+    { n: Number(SCHOOL.regNo), label: { en: 'registration no.', ur: 'رجسٹریشن نمبر' }, sub: { en: 'A registered school', ur: 'ایک رجسٹرڈ اسکول' } },
+  ];
+  return (
+    <section className="proof" aria-label={t({ en: 'The school in numbers', ur: 'اسکول اعداد میں' })}>
+      <ul ref={ref} className={`wrap proof__list ${inView ? 'is-in' : ''}`}>
+        {stats.map((s, i) => (
+          <li key={s.label.en} style={{ '--i': i } as React.CSSProperties}>
+            <span className="proof__n" dir="ltr"><CountUp to={s.n} run={inView} /></span>
+            <span className="proof__label">{t(s.label)}</span>
+            <span className="proof__sub">{t(s.sub)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+/* ---------- Quick links for families already at Cambridge ---------- */
+export const ParentLinks: React.FC = () => {
+  const { t } = useLang();
+  const links: { to: string; icon: IconName; label: Bi; sub: Bi; external?: boolean }[] = [
+    { to: '/#notices', icon: 'board', label: { en: 'Notice board', ur: 'نوٹس بورڈ' }, sub: { en: 'Holidays, events, reminders', ur: 'چھٹیاں، تقریبات، یاددہانیاں' } },
+    { to: '/#timetable', icon: 'clock', label: { en: 'Today’s timetable', ur: 'آج کا ٹائم ٹیبل' }, sub: { en: 'What’s on right now', ur: 'اس وقت کیا ہو رہا ہے' } },
+    { to: '/academics#calendar', icon: 'star', label: { en: 'School calendar', ur: 'اسکول کیلنڈر' }, sub: { en: 'Exams and vacations', ur: 'امتحانات اور چھٹیاں' } },
+    { to: '/about#faq', icon: 'chat', label: { en: 'Fees & payments', ur: 'فیس اور ادائیگی' }, sub: { en: 'Due by the 10th each month', ur: 'ہر ماہ 10 تاریخ تک' } },
+    { to: '/admission-form', icon: 'book', label: { en: 'Forms to print', ur: 'پرنٹ کے لیے فارم' }, sub: { en: 'Admission form, A4', ur: 'داخلہ فارم، اے فور' } },
+    { to: whatsappLink(t({ en: 'Assalam o Alaikum, I am a parent at Cambridge and have a question.', ur: 'السلام علیکم، میں کیمبرج کا والد / والدہ ہوں اور میرا ایک سوال ہے۔' })), icon: 'whatsapp', external: true,
+      label: { en: 'Message the office', ur: 'آفس کو پیغام' }, sub: { en: 'Replies in school hours', ur: 'اسکول کے اوقات میں جواب' } },
+  ];
+  return (
+    <section className="section parents" aria-labelledby="parents-title">
+      <div className="wrap">
+        <div className="section-head">
+          <span className="eyebrow">{t({ en: 'Already a Cambridge parent?', ur: 'پہلے سے کیمبرج کے والدین ہیں؟' })}</span>
+          <h2 id="parents-title" className="section-title">{t({ en: 'Everything you need, one tap away', ur: 'ضرورت کی ہر چیز، بس ایک ٹیپ پر' })}</h2>
+        </div>
+        <ul className="parents__grid">
+          {links.map((l, i) => {
+            const inner = (
+              <>
+                <span className="parents__icon"><Icon name={l.icon} /></span>
+                <span className="parents__text"><strong>{t(l.label)}</strong><small>{t(l.sub)}</small></span>
+                <Icon name="arrow" />
+              </>
+            );
+            return (
+              <Reveal as="li" key={l.label.en} delay={i * 70}>
+                {l.external
+                  ? <a className="parents__link" href={l.to} target="_blank" rel="noreferrer">{inner}</a>
+                  : <Link className="parents__link" to={l.to}>{inner}</Link>}
+              </Reveal>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+};
 
 /* ---------- What parents can count on ---------- */
 export const Promises: React.FC = () => {
@@ -40,6 +125,28 @@ export const CampusStrip: React.FC = () => {
   const { t, lang } = useLang();
   const track = useRef<HTMLUListElement>(null);
   // In right-to-left Urdu the strip runs the other way, so "forward" scrolls left.
+  // 3D coverflow: each photo turns toward the middle of the strip as it slides past
+  useEffect(() => {
+    const el = track.current;
+    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const r = el.getBoundingClientRect();
+      const mid = r.left + r.width / 2;
+      el.querySelectorAll<HTMLElement>('.polaroid').forEach((p) => {
+        const b = p.getBoundingClientRect();
+        const cf = Math.max(-1, Math.min(1, (b.left + b.width / 2 - mid) / (r.width / 2)));
+        p.style.setProperty('--cf', cf.toFixed(3));
+        p.style.setProperty('--cfa', Math.abs(cf).toFixed(3));
+      });
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    paint();
+    el.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => { el.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); cancelAnimationFrame(frame); };
+  }, []);
   const nudge = (dir: number) => track.current?.scrollBy({ left: dir * 300 * (lang === 'ur' ? -1 : 1), behavior: 'smooth' });
   // grab and drag the strip with a mouse, like sliding photos across a table (touch already swipes)
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);

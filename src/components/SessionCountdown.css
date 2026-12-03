@@ -1,0 +1,16 @@
+.countdown { display: inline-flex; align-items: center; gap: 1rem; margin-top: .6rem; padding: .7rem 1.1rem .7rem .8rem; background: var(--white); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink); width: fit-content; animation: ph-rise .8s var(--ease) .4s both; }
+.countdown__digits { display: flex; gap: 5px; perspective: 400px; }
+/* each digit is a little flip card with a fold line across the middle */
+.countdown__digit {
+  position: relative; width: 2.3rem; height: 3rem; display: grid; place-items: center; border-radius: 7px;
+  background: linear-gradient(180deg, #1d3263 0 50%, var(--ink) 50%); color: var(--gold);
+  font-family: 'Figtree', system-ui, sans-serif; font-weight: 800; font-size: 1.85rem; line-height: 1; font-variant-numeric: tabular-nums;
+  animation: flip .35s var(--ease) both; transform-origin: 50% 50%;
+}
+.countdown__digit::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(0, 0, 0, .45); }
+@keyframes flip { from { transform: rotateX(-90deg); opacity: .3; } }
+.countdown__text { display: grid; line-height: 1.25; }
+.countdown__text strong { font-family: var(--f-hand); font-size: 1.35rem; color: #b3362b; }
+.countdown__text span { font-size: .88rem; font-weight: 600; color: var(--ink-soft); }
+html[lang="ur"] .countdown__text { line-height: 1.9; }
+@media (prefers-reduced-motion: reduce) { .countdown__digit { animation: none; } }
